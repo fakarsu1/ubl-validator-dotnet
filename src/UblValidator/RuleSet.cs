@@ -1,3 +1,4 @@
+using System.Xml;
 using UblValidator.Schematron;
 using UblValidator.Xsd;
 
@@ -23,11 +24,13 @@ public sealed class RuleSet
         string? version,
         SchematronSource schematron,
         Func<SchemaSet?> schemas,
-        CodeMap codes)
+        CodeMap codes,
+        IReadOnlySet<XmlQualifiedName>? rootsWithoutSchema = null)
     {
         Name = name;
         Version = version;
         Codes = codes;
+        RootsWithoutSchema = rootsWithoutSchema;
         _schematron = new Lazy<ICompiledSchematron>(() => SaxonSchematronEngine.Instance.Compile(schematron));
         _schemas = new Lazy<SchemaSet?>(schemas);
     }
@@ -37,6 +40,7 @@ public sealed class RuleSet
         Name = name;
         Version = rules.Version;
         Codes = rules.Codes;
+        RootsWithoutSchema = rules.RootsWithoutSchema;
         _schematron = rules._schematron;
         _schemas = rules._schemas;
     }
@@ -71,6 +75,12 @@ public sealed class RuleSet
     public string? Version { get; }
 
     internal CodeMap Codes { get; }
+
+    /// <summary>
+    /// Root elements the rules cover although there is no XML Schema for them. A document that is neither here nor
+    /// covered by <see cref="Schemas"/> is an error; <see langword="null"/> accepts any document.
+    /// </summary>
+    internal IReadOnlySet<XmlQualifiedName>? RootsWithoutSchema { get; }
 
     internal ICompiledSchematron Schematron => _schematron.Value;
 

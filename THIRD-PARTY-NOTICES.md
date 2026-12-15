@@ -18,4 +18,5 @@ that the library works offline. If you represent GİB and want them removed, ple
 | Package | Terms |
 |---|---|
 | [SaxonCS-HE](https://www.nuget.org/packages/SaxonCS-HE), © Saxonica Ltd | Mozilla Public License 2.0 |
+| [Microsoft.Extensions.Hosting.Abstractions](https://www.nuget.org/packages/Microsoft.Extensions.Hosting.Abstractions) | MIT |
 | [Microsoft.Extensions.Logging.Abstractions](https://www.nuget.org/packages/Microsoft.Extensions.Logging.Abstractions) | MIT |

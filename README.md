@@ -71,7 +71,8 @@ A rule set is compiled on first use, which takes about two seconds. To do it at 
 
 - `IsValid` is `false` when there is at least one issue with severity `Error`.
 - XML Schema validation runs first. If it finds errors, the Schematron rules do not run, because business rules on a malformed document give misleading results. `SchemaChecked` and `SchematronChecked` tell you which steps ran, not whether they passed.
-- Documents with no matching schema, such as GİB envelopes (`StandardBusinessDocument`), get the Schematron rules only.
+- GİB envelopes (`StandardBusinessDocument`) and user account documents have no UBL schema, so they get the Schematron rules only.
+- With the GİB rule sets, a document of any other type is an error, so a wrong root element or namespace never passes unchecked. Your own Schematron rules accept any document.
 - Malformed XML is reported as an issue, not thrown. DTDs and external entities are refused.
 
 Each `ValidationIssue` has these properties:
@@ -93,7 +94,7 @@ GİB's rules have no identifiers, only Turkish messages, so this library assigns
 2. **A changed rule gets a new code.** If GİB only rewords a message, the code stays the same. If GİB changes what a rule checks, the rule gets a new code and the old one is retired. A maintainer may keep the old code only after reviewing that the meaning is unchanged, and must give the reason in the pull request.
 3. **Nothing is guessed.** A rule with no code yet gets `Code = null`, never a nearby code. This happens with rules newer than this package and with your own rule files. Use `Fingerprint` to recognise such rules.
 
-The full list, with each rule's context and test, is in [`codes.json`](src/UblValidator/RuleSets/Gib/codes.json). Release notes list every added and retired code.
+The full list, with each rule's context and test, is in [`codes.json`](https://github.com/fakarsu1/ubl-validator-dotnet/blob/main/src/UblValidator/RuleSets/Gib/codes.json). Release notes list every added and retired code.
 
 ### Your own rules
 
@@ -150,7 +151,7 @@ To run **only** your rules, validate once with `companyRules`.
 
 ## Where the rules come from
 
-Every GİB file is a byte-identical copy of GİB's official downloads, recorded with its SHA-256 in [`manifest.json`](src/UblValidator/RuleSets/Gib/manifest.json):
+Every GİB file is a byte-identical copy of GİB's official downloads, recorded with its SHA-256 in [`manifest.json`](https://github.com/fakarsu1/ubl-validator-dotnet/blob/main/src/UblValidator/RuleSets/Gib/manifest.json):
 
 - [e-Fatura package](https://ebelge.gib.gov.tr/dosyalar/kilavuzlar/e-FaturaPaketi.zip): the Schematron rules.
 - [UBL-TR 1.2.1 package](https://ebelge.gib.gov.tr/dosyalar/kilavuzlar/UBL-TR1.2.1_Paketi.zip): the UBL 2.1 schemas.
@@ -169,12 +170,12 @@ runs them, as GİB wrote them. With the current GİB rules, this is the only dif
 
 ## Disclaimer
 
-This library checks documents against the rules GİB publishes. **It does not guarantee that GİB, an integrator or a recipient will accept a document.** Responsibility for the documents you issue stays with you. The software is provided "as is", without warranty of any kind; see [LICENSE](LICENSE).
+This library checks documents against the rules GİB publishes. **It does not guarantee that GİB, an integrator or a recipient will accept a document.** Responsibility for the documents you issue stays with you. The software is provided "as is", without warranty of any kind; see [LICENSE](https://github.com/fakarsu1/ubl-validator-dotnet/blob/main/LICENSE).
 
 ## Contributing
 
-Bug reports, rule updates and rule sets for other countries are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately; see [SECURITY.md](SECURITY.md).
+Bug reports, rule updates and rule sets for other countries are welcome. See [CONTRIBUTING.md](https://github.com/fakarsu1/ubl-validator-dotnet/blob/main/CONTRIBUTING.md). Report security problems privately; see [SECURITY.md](https://github.com/fakarsu1/ubl-validator-dotnet/blob/main/SECURITY.md).
 
 ## License
 
-[MIT](LICENSE). Bundled third-party files keep their own terms; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+[MIT](https://github.com/fakarsu1/ubl-validator-dotnet/blob/main/LICENSE). Bundled third-party files keep their own terms; see [THIRD-PARTY-NOTICES.md](https://github.com/fakarsu1/ubl-validator-dotnet/blob/main/THIRD-PARTY-NOTICES.md).
