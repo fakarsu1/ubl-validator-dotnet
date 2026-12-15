@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - run: dotnet build -c Release
+      - run: dotnet test --project tests/UblValidator.Tests -c Release --no-build
+      - run: dotnet pack src/UblValidator -c Release --no-build -o artifacts
+
+  codes-append-only:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - run: |
+          git show "origin/${{ github.base_ref }}:src/UblValidator/RuleSets/Gib/codes.json" > "$RUNNER_TEMP/base-codes.json"
+          dotnet run scripts/check-codes-append-only.cs "$RUNNER_TEMP/base-codes.json" src/UblValidator/RuleSets/Gib/codes.json
+
+  sign-off:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Every commit has a Signed-off-by line (DCO)
+        run: |
+          missing=$(git log --format='%H %s%n%b%n--END--' "origin/${{ github.base_ref }}..HEAD" --no-merges \
+            | awk '/^[0-9a-f]{40} /{sha=$1; ok=0} /^Signed-off-by: /{ok=1} /^--END--$/{if(!ok) print sha}')
+          if [ -n "$missing" ]; then
+            echo "Commits without sign-off (use 'git commit -s'):"; echo "$missing"; exit 1
+          fi

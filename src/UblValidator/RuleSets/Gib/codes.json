@@ -1,0 +1,2968 @@
+{
+  "codes": [
+    {
+      "code": "TR-UBL-0001",
+      "fingerprint": "114b8124ede4c7da",
+      "context": "sh:StandardBusinessDocument",
+      "test": "sh:StandardBusinessDocumentHeader"
+    },
+    {
+      "code": "TR-UBL-0002",
+      "fingerprint": "158569b9584714ad",
+      "context": "sh:StandardBusinessDocument",
+      "test": "ef:Package"
+    },
+    {
+      "code": "TR-UBL-0003",
+      "fingerprint": "c40dd9f2681d4d9c",
+      "context": "sh:StandardBusinessDocument",
+      "test": "contains(@xsi:schemaLocation,'PackageProxy_1_2.xsd')"
+    },
+    {
+      "code": "TR-UBL-0004",
+      "fingerprint": "cb2f658aea1ff6dc",
+      "context": "sh:StandardBusinessDocument",
+      "test": "not(name()= 'Invoice') or string-length(normalize-space(string(namespace::xsi))) != 0"
+    },
+    {
+      "code": "TR-UBL-0005",
+      "fingerprint": "f7f780863c92c1c5",
+      "context": "sh:StandardBusinessDocumentHeader",
+      "test": "sh:HeaderVersion = '1.0' or sh:HeaderVersion = '1.2'"
+    },
+    {
+      "code": "TR-UBL-0006",
+      "fingerprint": "aa21a60f0eb091da",
+      "context": "sh:StandardBusinessDocumentHeader",
+      "test": "count(sh:Sender) = 1"
+    },
+    {
+      "code": "TR-UBL-0007",
+      "fingerprint": "97a0c34732d127d8",
+      "context": "sh:StandardBusinessDocumentHeader",
+      "test": "count(sh:Receiver) = 1"
+    },
+    {
+      "code": "TR-UBL-0008",
+      "fingerprint": "413417ba6b13bd30",
+      "context": "sh:StandardBusinessDocumentHeader/sh:Sender/sh:Identifier",
+      "test": "string-length(normalize-space(string(.))) != 0"
+    },
+    {
+      "code": "TR-UBL-0009",
+      "fingerprint": "9a69cf542bccde30",
+      "context": "sh:StandardBusinessDocumentHeader/sh:Receiver/sh:Identifier",
+      "test": "string-length(normalize-space(string(.))) != 0"
+    },
+    {
+      "code": "TR-UBL-0010",
+      "fingerprint": "e72653e287ee4d09",
+      "context": "sh:StandardBusinessDocumentHeader/sh:Sender",
+      "test": "count(sh:ContactInformation) > 0"
+    },
+    {
+      "code": "TR-UBL-0011",
+      "fingerprint": "bd81ff161656833d",
+      "context": "sh:StandardBusinessDocumentHeader/sh:Sender",
+      "test": "count(sh:ContactInformation[sh:ContactTypeIdentifier = 'VKN_TCKN']) = 1 "
+    },
+    {
+      "code": "TR-UBL-0012",
+      "fingerprint": "b6264005600fe539",
+      "context": "sh:StandardBusinessDocumentHeader/sh:Receiver",
+      "test": "count(sh:ContactInformation) > 0"
+    },
+    {
+      "code": "TR-UBL-0013",
+      "fingerprint": "f5afc5d5617304c0",
+      "context": "sh:StandardBusinessDocumentHeader/sh:Receiver",
+      "test": "count(sh:ContactInformation[sh:ContactTypeIdentifier = 'VKN_TCKN']) = 1 "
+    },
+    {
+      "code": "TR-UBL-0014",
+      "fingerprint": "d6138b8b58a4dba2",
+      "context": "sh:StandardBusinessDocumentHeader/sh:Sender/sh:ContactInformation",
+      "test": "sh:ContactTypeIdentifier"
+    },
+    {
+      "code": "TR-UBL-0015",
+      "fingerprint": "f3199ea9f1469996",
+      "context": "sh:StandardBusinessDocumentHeader/sh:Sender/sh:ContactInformation",
+      "test": "not(sh:ContactTypeIdentifier) or contains($ContactTypeIdentifierType, concat(',',sh:ContactTypeIdentifier,','))"
+    },
+    {
+      "code": "TR-UBL-0016",
+      "fingerprint": "c02eaf7e91142495",
+      "context": "sh:StandardBusinessDocumentHeader/sh:Sender/sh:ContactInformation",
+      "test": "not(sh:ContactTypeIdentifier) or not(sh:ContactTypeIdentifier = 'VKN_TCKN') or string-length(sh:Contact) = 11 or string-length(sh:Contact) = 10"
+    },
+    {
+      "code": "TR-UBL-0017",
+      "fingerprint": "61016aebd13c5308",
+      "context": "sh:StandardBusinessDocumentHeader/sh:Receiver/sh:ContactInformation",
+      "test": "sh:ContactTypeIdentifier"
+    },
+    {
+      "code": "TR-UBL-0018",
+      "fingerprint": "3a70a29a40ed64ca",
+      "context": "sh:StandardBusinessDocumentHeader/sh:Receiver/sh:ContactInformation",
+      "test": "not(sh:ContactTypeIdentifier) or contains($ContactTypeIdentifierType, concat(',',sh:ContactTypeIdentifier,','))"
+    },
+    {
+      "code": "TR-UBL-0019",
+      "fingerprint": "f8d78e2eeeba2e72",
+      "context": "sh:StandardBusinessDocumentHeader/sh:Receiver/sh:ContactInformation",
+      "test": "not(sh:ContactTypeIdentifier) or not(sh:ContactTypeIdentifier = 'VKN_TCKN') or string-length(sh:Contact) = 11 or string-length(sh:Contact) = 10"
+    },
+    {
+      "code": "TR-UBL-0020",
+      "fingerprint": "ea4442ae74a331da",
+      "context": "sh:StandardBusinessDocumentHeader/sh:DocumentIdentification",
+      "test": "sh:TypeVersion = '1.2'"
+    },
+    {
+      "code": "TR-UBL-0021",
+      "fingerprint": "cc2e21356d29576b",
+      "context": "sh:StandardBusinessDocumentHeader/sh:DocumentIdentification",
+      "test": "contains($EnvelopeType, concat(',',sh:Type,','))"
+    },
+    {
+      "code": "TR-UBL-0022",
+      "fingerprint": "dcfbd8c719f80480",
+      "context": "sh:StandardBusinessDocumentHeader/sh:DocumentIdentification",
+      "test": "not(sh:Type = 'SENDERENVELOPE') or not(//ElementType != 'INVOICE') or  not(//ElementType != 'DESPATCHADVICE') or  not(//ElementType != 'CREDITNOTE')"
+    },
+    {
+      "code": "TR-UBL-0023",
+      "fingerprint": "097b8cb6796e0da3",
+      "context": "sh:StandardBusinessDocumentHeader/sh:DocumentIdentification",
+      "test": "not(sh:Type = 'POSTBOXENVELOPE') or not(//ElementType != 'APPLICATIONRESPONSE') or not(//ElementType != 'RECEIPTADVICE')"
+    },
+    {
+      "code": "TR-UBL-0024",
+      "fingerprint": "89024097587c1c8a",
+      "context": "sh:StandardBusinessDocumentHeader/sh:DocumentIdentification",
+      "test": "not(sh:Type = 'SYSTEMENVELOPE') or not(//ElementType != 'APPLICATIONRESPONSE')"
+    },
+    {
+      "code": "TR-UBL-0025",
+      "fingerprint": "56316529e052cb9f",
+      "context": "sh:StandardBusinessDocumentHeader/sh:DocumentIdentification",
+      "test": "not(sh:Type = 'USERENVELOPE') or (//ElementType = 'PROCESSUSERACCOUNT' or //ElementType = 'CANCELUSERACCOUNT')"
+    },
+    {
+      "code": "TR-UBL-0026",
+      "fingerprint": "16894fcf2fdf83e5",
+      "context": "sh:StandardBusinessDocumentHeader/sh:DocumentIdentification",
+      "test": "not(sh:Type = 'USERENVELOPE') or ($receiverId = '3900383669' and $receiverAlias = 'GIB')"
+    },
+    {
+      "code": "TR-UBL-0027",
+      "fingerprint": "3e90dab2d70e0aa9",
+      "context": "sh:StandardBusinessDocumentHeader/sh:DocumentIdentification",
+      "test": "not(sh:Type = 'USERENVELOPE') or contains($UserEnvelopeAliases, concat(',',normalize-space($senderAlias),','))"
+    },
+    {
+      "code": "TR-UBL-0028",
+      "fingerprint": "c0dc23e42de951f1",
+      "context": "sh:StandardBusinessDocumentHeader/sh:DocumentIdentification/sh:InstanceIdentifier",
+      "test": "matches(.,'^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$')"
+    },
+    {
+      "code": "TR-UBL-0029",
+      "fingerprint": "2c29a37c0a6cdfa4",
+      "context": "//cbc:IdentificationCode",
+      "test": "contains($CountryCodeList, concat(',',.,','))"
+    },
+    {
+      "code": "TR-UBL-0030",
+      "fingerprint": "2afe3de648a239cc",
+      "context": "//cbc:SourceCurrencyCode",
+      "test": "contains($CurrencyCodeList, concat(',',.,','))"
+    },
+    {
+      "code": "TR-UBL-0031",
+      "fingerprint": "8c4fdb41afda1ff4",
+      "context": "//cbc:TargetCurrencyCode",
+      "test": "contains($CurrencyCodeList, concat(',',.,','))"
+    },
+    {
+      "code": "TR-UBL-0032",
+      "fingerprint": "45f9b114785f9de9",
+      "context": "//cbc:CurrencyCode",
+      "test": "contains($CurrencyCodeList, concat(',',.,','))"
+    },
+    {
+      "code": "TR-UBL-0033",
+      "fingerprint": "3372f66e5cb2bcd5",
+      "context": "//@currencyID",
+      "test": "contains($CurrencyCodeList, concat(',',.,','))"
+    },
+    {
+      "code": "TR-UBL-0034",
+      "fingerprint": "c565f112a0149b26",
+      "context": "//@unitCode",
+      "test": "not(//cbc:UBLVersionID = '2.1') or contains($UnitCodeList, concat(',',.,','))"
+    },
+    {
+      "code": "TR-UBL-0035",
+      "fingerprint": "11b8da636203cd89",
+      "context": "//cbc:ChannelCode",
+      "test": "not(//cbc:UBLVersionID = '2.1') or contains($ChannelCodeList, concat(',',.,','))"
+    },
+    {
+      "code": "TR-UBL-0036",
+      "fingerprint": "846d98f31fab8ba2",
+      "context": "//cbc:IssueDate",
+      "test": "xs:date(.) le xs:date(current-date())"
+    },
+    {
+      "code": "TR-UBL-0037",
+      "fingerprint": "c55861e47f08f566",
+      "context": "//cbc:IssueDate",
+      "test": "xs:date('2005-01-01+04:00')  le xs:date(.)"
+    },
+    {
+      "code": "TR-UBL-0038",
+      "fingerprint": "dbff7e7bba3d4c4b",
+      "context": "//@mimeCode",
+      "test": "contains($MimeCodeList, concat(',',.,','))"
+    },
+    {
+      "code": "TR-UBL-0039",
+      "fingerprint": "a482ce38e528fb1d",
+      "context": "ef:Package",
+      "test": "count(Elements) < 11"
+    },
+    {
+      "code": "TR-UBL-0040",
+      "fingerprint": "3ff8dd11edb1e7ed",
+      "context": "ef:Package/Elements",
+      "test": "contains($ElementType, concat(',',ElementType,','))"
+    },
+    {
+      "code": "TR-UBL-0041",
+      "fingerprint": "3ee048008fc1faac",
+      "context": "ef:Package/Elements",
+      "test": "ElementCount < 1001"
+    },
+    {
+      "code": "TR-UBL-0042",
+      "fingerprint": "cc64c29cb961a688",
+      "context": "ef:Package/Elements",
+      "test": "count(ElementList/*) = ElementCount "
+    },
+    {
+      "code": "TR-UBL-0043",
+      "fingerprint": "7527f1a63fccea4f",
+      "context": "ef:Package/Elements",
+      "test": "not(ElementType='INVOICE') or count(ElementList/inv:Invoice)=ElementCount"
+    },
+    {
+      "code": "TR-UBL-0044",
+      "fingerprint": "25b59fb9db1ead59",
+      "context": "ef:Package/Elements",
+      "test": "not(ElementType='APPLICATIONRESPONSE') or count(ElementList/apr:ApplicationResponse)=ElementCount"
+    },
+    {
+      "code": "TR-UBL-0045",
+      "fingerprint": "c663857ebc2e4458",
+      "context": "ef:Package/Elements",
+      "test": "not(ElementType='PROCESSUSERACCOUNT') or count(ElementList/hr:ProcessUserAccount)=ElementCount"
+    },
+    {
+      "code": "TR-UBL-0046",
+      "fingerprint": "edbe9525e7465ede",
+      "context": "ef:Package/Elements",
+      "test": "not(ElementType='CANCELUSERACCOUNT') or count(ElementList/hr:CancelUserAccount)=ElementCount"
+    },
+    {
+      "code": "TR-UBL-0047",
+      "fingerprint": "f22e1a134743b15b",
+      "context": "ef:Package/Elements",
+      "test": "not(ElementType='INVOICE') or count(ElementList/inv:Invoice) < 101 "
+    },
+    {
+      "code": "TR-UBL-0048",
+      "fingerprint": "f1f6c2a4bfd62c82",
+      "context": "ef:Package/Elements/ElementList",
+      "test": "not(../ElementType='INVOICE') or not(count(inv:Invoice[cbc:ProfileID='IHRACAT']) > 1)"
+    },
+    {
+      "code": "TR-UBL-0049",
+      "fingerprint": "0cefd1a3d2745415",
+      "context": "ef:Package/Elements/ElementList",
+      "test": "not(../ElementType='INVOICE') or not(count(inv:Invoice[cbc:ProfileID='YOLCUBERABERFATURA']) > 1)"
+    },
+    {
+      "code": "TR-UBL-0050",
+      "fingerprint": "ee4584ac993e3355",
+      "context": "inv:Invoice/ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature",
+      "test": "ds:SignedInfo/ds:Reference/ds:Transforms"
+    },
+    {
+      "code": "TR-UBL-0051",
+      "fingerprint": "b448dbd00a869c9c",
+      "context": "inv:Invoice/ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature",
+      "test": "ds:KeyInfo"
+    },
+    {
+      "code": "TR-UBL-0052",
+      "fingerprint": "0239654852366220",
+      "context": "inv:Invoice/ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature",
+      "test": "not(ds:KeyInfo) or ds:KeyInfo/ds:X509Data"
+    },
+    {
+      "code": "TR-UBL-0053",
+      "fingerprint": "1a655d0f91cdfb35",
+      "context": "inv:Invoice/ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature",
+      "test": "ds:Object"
+    },
+    {
+      "code": "TR-UBL-0054",
+      "fingerprint": "2b5255ede2320360",
+      "context": "inv:Invoice/ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature",
+      "test": "not(ds:Object) or ds:Object/xades:QualifyingProperties/xades:SignedProperties/xades:SignedSignatureProperties/xades:SigningTime"
+    },
+    {
+      "code": "TR-UBL-0055",
+      "fingerprint": "17fa74f486a55488",
+      "context": "inv:Invoice/ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature",
+      "test": "not(ds:Object) or ds:Object/xades:QualifyingProperties/xades:SignedProperties/xades:SignedSignatureProperties/xades:SigningCertificate"
+    },
+    {
+      "code": "TR-UBL-0056",
+      "fingerprint": "0fd606478b70b837",
+      "context": "inv:Invoice/ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature",
+      "test": "count(ds:SignedInfo/ds:Reference[@URI = '']) = 1 "
+    },
+    {
+      "code": "TR-UBL-0057",
+      "fingerprint": "321c4e0a2b05f582",
+      "context": "inv:Invoice/ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature",
+      "test": "not(../../../../cbc:UBLVersionID = '2.1') or ds:SignedInfo/ds:SignatureMethod/@Algorithm !='http://www.w3.org/2000/09/xmldsig#rsa-sha1'"
+    },
+    {
+      "code": "TR-UBL-0058",
+      "fingerprint": "52abe8227f374419",
+      "context": "inv:Invoice/ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature/ds:KeyInfo/ds:X509Data",
+      "test": "ds:X509Certificate"
+    },
+    {
+      "code": "TR-UBL-0059",
+      "fingerprint": "f7644d5ac81e68e4",
+      "context": "inv:Invoice/ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature/ds:KeyInfo/ds:X509Data/ds:X509SubjectName",
+      "test": "string-length(normalize-space(.)) != 0 "
+    },
+    {
+      "code": "TR-UBL-0060",
+      "fingerprint": "9e97d907fee1c1cb",
+      "context": "inv:Invoice",
+      "test": "cbc:UBLVersionID = '2.1'"
+    },
+    {
+      "code": "TR-UBL-0061",
+      "fingerprint": "4c1b70531fdabff8",
+      "context": "inv:Invoice",
+      "test": "cbc:CustomizationID = 'TR1.2' or cbc:CustomizationID = 'TR1.2.1'"
+    },
+    {
+      "code": "TR-UBL-0062",
+      "fingerprint": "11d15cb5570368d1",
+      "context": "inv:Invoice",
+      "test": "not($type = 'efatura' or $type = '' or not($type)) or contains($ProfileIDType, concat(',',cbc:ProfileID,','))"
+    },
+    {
+      "code": "TR-UBL-0063",
+      "fingerprint": "af9dbf6a5669eaae",
+      "context": "inv:Invoice",
+      "test": "not($type = 'earchive') or contains($ProfileIDTypeEarchive, concat(',',cbc:ProfileID,','))"
+    },
+    {
+      "code": "TR-UBL-0064",
+      "fingerprint": "59e280731c265b02",
+      "context": "inv:Invoice",
+      "test": "not($type = 'goruntuleme') or contains($ProfileIDTypeGoruntuleme, concat(',',cbc:ProfileID,','))"
+    },
+    {
+      "code": "TR-UBL-0065",
+      "fingerprint": "2314ebe734b665f0",
+      "context": "inv:Invoice",
+      "test": "not(@xsi:schemaLocation) or contains(@xsi:schemaLocation,'UBL-Invoice-2.1.xsd')"
+    },
+    {
+      "code": "TR-UBL-0066",
+      "fingerprint": "2c7521ab4d330555",
+      "context": "inv:Invoice",
+      "test": "matches(cbc:ID,'^[A-Z0-9]{3}20[0-9]{2}[0-9]{9}$')"
+    },
+    {
+      "code": "TR-UBL-0067",
+      "fingerprint": "4b54ab229b49af79",
+      "context": "inv:Invoice",
+      "test": "cbc:CopyIndicator = 'false'"
+    },
+    {
+      "code": "TR-UBL-0068",
+      "fingerprint": "8a5ffd4cd20d7aa1",
+      "context": "inv:Invoice",
+      "test": "contains($InvoiceTypeCodeList, concat(',',cbc:InvoiceTypeCode,','))"
+    },
+    {
+      "code": "TR-UBL-0069",
+      "fingerprint": "3043bd4abf6dabb7",
+      "context": "inv:Invoice",
+      "test": "not(cbc:InvoiceTypeCode='IADE') or cbc:ProfileID='TEMELFATURA' or cbc:ProfileID='EARSIVFATURA' or cbc:ProfileID='ILAC_TIBBICIHAZ' or cbc:ProfileID='YATIRIMTESVIK' or cbc:ProfileID='IDIS' or cbc:ProfileID='KAMU'"
+    },
+    {
+      "code": "TR-UBL-0070",
+      "fingerprint": "1aaa42b5e72e9c99",
+      "context": "inv:Invoice",
+      "test": "(not($type = 'efatura' or $type = '' or not($type)) or (cbc:ProfileID = 'ENERJI' and (cbc:InvoiceTypeCode = 'SARJ' or cbc:InvoiceTypeCode = 'SARJANLIK'))) or (not($type = 'efatura' or $type = '' or not($type)) or (not(cbc:ProfileID = 'ENERJI') and not(cbc:InvoiceTypeCode = 'SARJ' or cbc:InvoiceTypeCode = 'SARJANLIK')))"
+    },
+    {
+      "code": "TR-UBL-0071",
+      "fingerprint": "d0e167dd96b02645",
+      "context": "inv:Invoice",
+      "test": "cbc:ProfileID = 'EARSIVFATURA' or not(cbc:InvoiceTypeCode = 'TEKNOLOJIDESTEK')"
+    },
+    {
+      "code": "TR-UBL-0072",
+      "fingerprint": "11b76c778a0a099a",
+      "context": "inv:Invoice",
+      "test": "contains($CurrencyCodeList, concat(',',cbc:DocumentCurrencyCode,','))"
+    },
+    {
+      "code": "TR-UBL-0073",
+      "fingerprint": "8810b2122badad53",
+      "context": "inv:Invoice",
+      "test": "not(cbc:TaxCurrencyCode) or contains($CurrencyCodeList, concat(',',cbc:TaxCurrencyCode,','))"
+    },
+    {
+      "code": "TR-UBL-0074",
+      "fingerprint": "29d314fa65b497e5",
+      "context": "inv:Invoice",
+      "test": "not(cbc:PricingCurrencyCode) or contains($CurrencyCodeList, concat(',',cbc:PricingCurrencyCode,','))"
+    },
+    {
+      "code": "TR-UBL-0075",
+      "fingerprint": "f151b06896f64f16",
+      "context": "inv:Invoice",
+      "test": "not(cbc:PaymentCurrencyCode) or contains($CurrencyCodeList, concat(',',cbc:PaymentCurrencyCode,','))"
+    },
+    {
+      "code": "TR-UBL-0076",
+      "fingerprint": "bd83e026cc16d454",
+      "context": "inv:Invoice",
+      "test": "not(cbc:PaymentAlternativeCurrencyCode) or contains($CurrencyCodeList, concat(',',cbc:PaymentAlternativeCurrencyCode,','))"
+    },
+    {
+      "code": "TR-UBL-0077",
+      "fingerprint": "a5ed0bd03f1e2f2b",
+      "context": "inv:Invoice",
+      "test": "not(cbc:DocumentCurrencyCode!='TRY') or cac:PricingExchangeRate/cbc:CalculationRate"
+    },
+    {
+      "code": "TR-UBL-0078",
+      "fingerprint": "589bf79f7adbe5d5",
+      "context": "inv:Invoice",
+      "test": "not(cbc:DocumentCurrencyCode!='TRY') or not(cac:PricingExchangeRate/cbc:CalculationRate) or matches(cac:PricingExchangeRate/cbc:CalculationRate,'^(\\s)*?[0-9][0-9]{0,16}(,[0-9]{3})*(\\.[0-9]{1,6}(\\s)*?)?(\\s)*?$')"
+    },
+    {
+      "code": "TR-UBL-0079",
+      "fingerprint": "11569ac03c92a39c",
+      "context": "inv:Invoice",
+      "test": "count(cac:Signature) <= 1"
+    },
+    {
+      "code": "TR-UBL-0080",
+      "fingerprint": "a28664daf2be0645",
+      "context": "inv:Invoice",
+      "test": "not(cbc:UBLVersionID ='2.1') or not(exists(cac:WithholdingTaxTotal)) or cbc:InvoiceTypeCode = 'TEVKIFAT' or cbc:InvoiceTypeCode = 'YTBTEVKIFAT' or cbc:InvoiceTypeCode = 'IADE' or cbc:InvoiceTypeCode = 'YTBIADE' or cbc:InvoiceTypeCode = 'SGK' or cbc:InvoiceTypeCode = 'SARJ' or cbc:InvoiceTypeCode = 'SARJANLIK'"
+    },
+    {
+      "code": "TR-UBL-0081",
+      "fingerprint": "82c62fec77dc4c24",
+      "context": "inv:Invoice",
+      "test": "not(cbc:UBLVersionID ='2.1') or not(exists(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode[text() = '4171'])) or cbc:InvoiceTypeCode = 'TEVKIFAT' or cbc:InvoiceTypeCode = 'IADE' or cbc:InvoiceTypeCode = 'SGK' or cbc:InvoiceTypeCode = 'YTBIADE'"
+    },
+    {
+      "code": "TR-UBL-0082",
+      "fingerprint": "905f7737ff63028e",
+      "context": "inv:Invoice",
+      "test": "not(cac:Delivery/cac:DeliveryTerms/cbc:ID[@schemeID='INCOTERMS']) or contains($DeliveryTermCodeList, concat(',',cac:Delivery/cac:DeliveryTerms/cbc:ID,','))"
+    },
+    {
+      "code": "TR-UBL-0083",
+      "fingerprint": "86ca8844edf7f49d",
+      "context": "inv:Invoice",
+      "test": "not(exists(cac:Delivery/cac:Shipment/cac:TransportHandlingUnit/cac:ActualPackage/cbc:PackagingTypeCode)) or contains($PackageTypeCodeList, concat(',',cac:Delivery/cac:Shipment/cac:TransportHandlingUnit/cac:ActualPackage/cbc:PackagingTypeCode,','))"
+    },
+    {
+      "code": "TR-UBL-0084",
+      "fingerprint": "9952bc92d819aa5f",
+      "context": "inv:Invoice",
+      "test": "not(exists(cac:Delivery/cac:Shipment/cac:ShipmentStage/cbc:TransportModeCode)) or contains($TransportModeCodeList, concat(',',cac:Delivery/cac:Shipment/cac:ShipmentStage/cbc:TransportModeCode,','))"
+    },
+    {
+      "code": "TR-UBL-0085",
+      "fingerprint": "9685930d160c47e4",
+      "context": "inv:Invoice",
+      "test": "not(cbc:ProfileID='YOLCUBERABERFATURA') or count(cac:TaxRepresentativeParty/cac:PartyIdentification/cbc:ID[@schemeID='ARACIKURUMVKN' and (string-length(normalize-space(string(text()))) = 10 or string-length(normalize-space(string(text()))) = 11) ]) = 1"
+    },
+    {
+      "code": "TR-UBL-0086",
+      "fingerprint": "b24363bfc39aaeec",
+      "context": "inv:Invoice",
+      "test": "not(cbc:ProfileID='YOLCUBERABERFATURA') or count(cac:TaxRepresentativeParty/cac:PartyIdentification/cbc:ID[@schemeID='ARACIKURUMETIKET' and string-length(normalize-space(string(text()))) > 0 ])=1"
+    },
+    {
+      "code": "TR-UBL-0087",
+      "fingerprint": "63c44a6d900f9606",
+      "context": "inv:Invoice",
+      "test": "not(cbc:ProfileID='HKS') or (count(cac:InvoiceLine/cac:Item/cac:AdditionalItemIdentification/cbc:ID[@schemeID='KUNYENO' and string-length(normalize-space(string(text()))) = 19 ]) = count(cac:InvoiceLine))"
+    },
+    {
+      "code": "TR-UBL-0088",
+      "fingerprint": "f52cbafd5b28d7f1",
+      "context": "inv:Invoice",
+      "test": "not(cbc:InvoiceTypeCode = 'TEVKIFATIADE' or cbc:InvoiceTypeCode = 'IADE' or cbc:InvoiceTypeCode = 'YTBIADE' or cbc:InvoiceTypeCode = 'YTBTEVKIFATIADE') or (count(cac:BillingReference/cac:InvoiceDocumentReference) > 0 and count(cac:BillingReference/cac:InvoiceDocumentReference[(cbc:DocumentTypeCode='İADE' or cbc:DocumentTypeCode='IADE') and string-length(normalize-space(cbc:ID)) = 16 ]) = count(cac:BillingReference/cac:InvoiceDocumentReference))"
+    },
+    {
+      "code": "TR-UBL-0089",
+      "fingerprint": "e5038f6efc459fb1",
+      "context": "inv:Invoice",
+      "test": "not(cbc:ProfileID='ILAC_TIBBICIHAZ') or (cbc:InvoiceTypeCode = 'SATIS' or cbc:InvoiceTypeCode = 'ISTISNA' or cbc:InvoiceTypeCode = 'TEVKIFAT' or cbc:InvoiceTypeCode = 'TEVKIFATIADE' or cbc:InvoiceTypeCode = 'IADE' or cbc:InvoiceTypeCode = 'IHRACKAYITLI')"
+    },
+    {
+      "code": "TR-UBL-0090",
+      "fingerprint": "e22629842e81d0cd",
+      "context": "inv:Invoice",
+      "test": "not(cbc:ProfileID='YATIRIMTESVIK') or (cbc:InvoiceTypeCode = 'SATIS' or cbc:InvoiceTypeCode = 'ISTISNA' or cbc:InvoiceTypeCode = 'IADE' or cbc:InvoiceTypeCode = 'TEVKIFAT' or cbc:InvoiceTypeCode = 'TEVKIFATIADE')"
+    },
+    {
+      "code": "TR-UBL-0091",
+      "fingerprint": "1e7965a6c7d95812",
+      "context": "inv:Invoice",
+      "test": "not(cbc:ProfileID='YATIRIMTESVIK' or (cbc:ProfileID='EARSIVFATURA' and contains($YatirimTesvikEArsivInvoiceTypeCodeList,  concat(',',cbc:InvoiceTypeCode,',')))) or (count(cac:ContractDocumentReference) = 1 and count(cac:ContractDocumentReference/cbc:ID[@schemeID = 'YTBNO']) > 0 and string-length(cac:ContractDocumentReference/cbc:ID[@schemeID = 'YTBNO']) = 6 and translate(cac:ContractDocumentReference/cbc:ID[@schemeID = 'YTBNO'], '0123456789', '') = '')"
+    },
+    {
+      "code": "TR-UBL-0092",
+      "fingerprint": "5bbdb1019462253e",
+      "context": "inv:Invoice",
+      "test": "not(cbc:ProfileID='IDIS') or (cbc:InvoiceTypeCode = 'SATIS' or cbc:InvoiceTypeCode = 'ISTISNA' or cbc:InvoiceTypeCode = 'IADE' or cbc:InvoiceTypeCode = 'TEVKIFAT' or cbc:InvoiceTypeCode = 'TEVKIFATIADE' or cbc:InvoiceTypeCode = 'IHRACKAYITLI')"
+    },
+    {
+      "code": "TR-UBL-0093",
+      "fingerprint": "5a8ecd0cb7868d6f",
+      "context": "inv:Invoice",
+      "test": "not(cbc:InvoiceTypeCode = 'SARJ' or cbc:InvoiceTypeCode = 'SARJANLIK') or (count(cac:InvoicePeriod) > 0 and count(cac:InvoicePeriod[normalize-space(cbc:StartDate) = '' or normalize-space(cbc:StartTime) = '' or normalize-space(cbc:EndDate) = '' or normalize-space(cbc:EndTime) = '' or not(normalize-space(cbc:StartDate) castable as xs:date and xs:date('2005-01-01+04:00') le xs:date(normalize-space(cbc:StartDate))) or not(normalize-space(cbc:EndDate) castable as xs:date and xs:date('2005-01-01+04:00') le xs:date(normalize-space(cbc:EndDate))) or not(normalize-space(cbc:StartTime) castable as xs:time) or not(normalize-space(cbc:EndTime) castable as xs:time)]) = 0)"
+    },
+    {
+      "code": "TR-UBL-0094",
+      "fingerprint": "b044e853a8b839f9",
+      "context": "inv:Invoice",
+      "test": "not(cbc:InvoiceTypeCode = 'SARJ') or (count(cac:AdditionalDocumentReference[cbc:ID[@schemeID = 'ESURaporID'] and normalize-space(cbc:ID[@schemeID = 'ESURaporID']) != '' and matches(normalize-space(cbc:ID[@schemeID = 'ESURaporID']), '^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$') and normalize-space(cbc:IssueDate) != '' and matches(normalize-space(cbc:IssueDate), '^20\\d{2}-\\d{2}-\\d{2}$') and normalize-space(cbc:IssueDate) castable as xs:date]) > 0)"
+    },
+    {
+      "code": "TR-UBL-0095",
+      "fingerprint": "98860f3cbcd588a8",
+      "context": "inv:Invoice/cbc:UUID",
+      "test": "matches(.,'^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$')"
+    },
+    {
+      "code": "TR-UBL-0096",
+      "fingerprint": "04919abca7976914",
+      "context": "inv:Invoice/cac:Signature",
+      "test": "cbc:ID/@schemeID='VKN_TCKN'"
+    },
+    {
+      "code": "TR-UBL-0097",
+      "fingerprint": "c098d9b8f3814fed",
+      "context": "inv:Invoice/cac:Signature",
+      "test": "not(cbc:ID/@schemeID='VKN_TCKN') or string-length(cbc:ID) = 11 or string-length(cbc:ID) = 10"
+    },
+    {
+      "code": "TR-UBL-0098",
+      "fingerprint": "8758ba416937cef5",
+      "context": "inv:Invoice/cac:WithholdingTaxTotal/cac:TaxSubtotal",
+      "test": "(string-length(normalize-space(string(cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode)))) != 0 and             (string-length(normalize-space(string(cbc:Percent)))) != 0"
+    },
+    {
+      "code": "TR-UBL-0099",
+      "fingerprint": "34efd966919b16ad",
+      "context": "inv:Invoice/cac:WithholdingTaxTotal/cac:TaxSubtotal",
+      "test": "contains($WithholdingTaxType, concat(',',cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode,','))"
+    },
+    {
+      "code": "TR-UBL-0100",
+      "fingerprint": "312a61d7679ecb0a",
+      "context": "inv:Invoice/cac:WithholdingTaxTotal/cac:TaxSubtotal",
+      "test": "contains($WithholdingTaxTypeWithPercent, concat(',',cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode,cbc:Percent,','))"
+    },
+    {
+      "code": "TR-UBL-0101",
+      "fingerprint": "cd71607f3a22dc9e",
+      "context": "inv:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID",
+      "test": "contains($PartyIdentificationIDType, concat(',',@schemeID,','))"
+    },
+    {
+      "code": "TR-UBL-0102",
+      "fingerprint": "a091b9b91ed502e0",
+      "context": "inv:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='VKN') or string-length(cbc:ID)=10"
+    },
+    {
+      "code": "TR-UBL-0103",
+      "fingerprint": "a163d776b11c9209",
+      "context": "inv:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='TCKN') or string-length(cbc:ID)=11"
+    },
+    {
+      "code": "TR-UBL-0104",
+      "fingerprint": "eea50edc72335c1a",
+      "context": "inv:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='VKN') or not(string-length(cbc:ID)=10) or not($senderId) or $senderId = cbc:ID"
+    },
+    {
+      "code": "TR-UBL-0105",
+      "fingerprint": "ddace1cb9fe90c93",
+      "context": "inv:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='TCKN') or not(string-length(cbc:ID)=11) or not($senderId) or $senderId = cbc:ID"
+    },
+    {
+      "code": "TR-UBL-0106",
+      "fingerprint": "b1a16b92d9a0d9ed",
+      "context": "inv:Invoice/cac:AccountingSupplierParty/cac:Party",
+      "test": "count(cac:PartyIdentification/cbc:ID[@schemeID='TCKN'])=1 or count(cac:PartyIdentification/cbc:ID[@schemeID='VKN'])=1"
+    },
+    {
+      "code": "TR-UBL-0107",
+      "fingerprint": "6603f3221746e273",
+      "context": "inv:Invoice/cac:AccountingSupplierParty/cac:Party",
+      "test": "not(count(cac:PartyIdentification/cbc:ID[@schemeID='TCKN'])=1 and count(cac:PartyIdentification/cbc:ID[@schemeID='VKN'])=1)"
+    },
+    {
+      "code": "TR-UBL-0108",
+      "fingerprint": "a69de7199c200631",
+      "context": "inv:Invoice/cac:AccountingSupplierParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='VKN') or cac:PartyName"
+    },
+    {
+      "code": "TR-UBL-0109",
+      "fingerprint": "2c58d44878ea5beb",
+      "context": "inv:Invoice/cac:AccountingSupplierParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='VKN') or not(cac:PartyName) or string-length(normalize-space(string(cac:PartyName/cbc:Name))) != 0"
+    },
+    {
+      "code": "TR-UBL-0110",
+      "fingerprint": "16aacb2bbefd2d24",
+      "context": "inv:Invoice/cac:AccountingSupplierParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='TCKN') or cac:Person"
+    },
+    {
+      "code": "TR-UBL-0111",
+      "fingerprint": "08085f5d989f0ab1",
+      "context": "inv:Invoice/cac:AccountingSupplierParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='TCKN') or not(cac:Person) or (string-length(normalize-space(string(cac:Person/cbc:FirstName))) != 0   and string-length(normalize-space(string(cac:Person/cbc:FamilyName))) != 0)"
+    },
+    {
+      "code": "TR-UBL-0112",
+      "fingerprint": "867305c3c5d9a3a4",
+      "context": "inv:Invoice/cac:AccountingSupplierParty/cac:Party",
+      "test": "not(../../cbc:ProfileID='IHRACAT') or string-length(normalize-space(string(cac:PartyTaxScheme/cac:TaxScheme/cbc:Name))) != 0"
+    },
+    {
+      "code": "TR-UBL-0113",
+      "fingerprint": "d41ef1e96c5ebfba",
+      "context": "inv:Invoice/cac:AccountingSupplierParty/cac:Party",
+      "test": "not(//inv:Invoice/cbc:ProfileID = 'IDIS') or count(cac:PartyIdentification/cbc:ID[@schemeID='SEVKIYATNO' and (starts-with(., 'SE-') or starts-with(., 'ES-')) and string-length(.) = 10 and translate(substring(., 4), '0123456789', '') = '']) > 0"
+    },
+    {
+      "code": "TR-UBL-0114",
+      "fingerprint": "e34e9c69739d8693",
+      "context": "inv:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID",
+      "test": "contains($PartyIdentificationIDType, concat(',',@schemeID,','))"
+    },
+    {
+      "code": "TR-UBL-0115",
+      "fingerprint": "79d43bcf31f61638",
+      "context": "inv:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='VKN') or string-length(cbc:ID)=10"
+    },
+    {
+      "code": "TR-UBL-0116",
+      "fingerprint": "189edc508251584c",
+      "context": "inv:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='TCKN') or string-length(cbc:ID)=11"
+    },
+    {
+      "code": "TR-UBL-0117",
+      "fingerprint": "215078cb39428b06",
+      "context": "inv:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification",
+      "test": "not(../../../cbc:InvoiceTypeCode='TEKNOLOJIDESTEK') or cbc:ID/@schemeID='TCKN'"
+    },
+    {
+      "code": "TR-UBL-0118",
+      "fingerprint": "d2e9aa997ce46aab",
+      "context": "inv:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='VKN') or $receiverId='3900892152' or not(string-length(cbc:ID)=10) or not($receiverId) or $receiverId = cbc:ID"
+    },
+    {
+      "code": "TR-UBL-0119",
+      "fingerprint": "b16544666112e5fa",
+      "context": "inv:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='TCKN') or $receiverId='3900892152' or not(string-length(cbc:ID)=11) or not($receiverId) or $receiverId = cbc:ID"
+    },
+    {
+      "code": "TR-UBL-0120",
+      "fingerprint": "50a1b1993535ec6d",
+      "context": "inv:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID ='1460415308') or not(../../../cbc:ProfileID!='YOLCUBERABERFATURA') or not(../../../cbc:ProfileID!='IHRACAT') or not(../../../cbc:ProfileID!='OZELFATURA') or not(../../../cbc:ProfileID!='KAMU')"
+    },
+    {
+      "code": "TR-UBL-0121",
+      "fingerprint": "8ec2f809fa9d54bc",
+      "context": "inv:Invoice/cac:AccountingCustomerParty/cac:Party",
+      "test": "count(cac:PartyIdentification/cbc:ID[@schemeID='TCKN'])=1 or count(cac:PartyIdentification/cbc:ID[@schemeID='VKN'])=1"
+    },
+    {
+      "code": "TR-UBL-0122",
+      "fingerprint": "7d1ca1171a51cd60",
+      "context": "inv:Invoice/cac:AccountingCustomerParty/cac:Party",
+      "test": "not(count(cac:PartyIdentification/cbc:ID[@schemeID='TCKN'])=1 and count(cac:PartyIdentification/cbc:ID[@schemeID='VKN'])=1)"
+    },
+    {
+      "code": "TR-UBL-0123",
+      "fingerprint": "a5776772288f33ca",
+      "context": "inv:Invoice/cac:AccountingCustomerParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='VKN') or cac:PartyName"
+    },
+    {
+      "code": "TR-UBL-0124",
+      "fingerprint": "6c36fb6f87fa8590",
+      "context": "inv:Invoice/cac:AccountingCustomerParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='VKN') or not(cac:PartyName) or string-length(normalize-space(string(cac:PartyName/cbc:Name))) != 0"
+    },
+    {
+      "code": "TR-UBL-0125",
+      "fingerprint": "9611bc636cf9c9fc",
+      "context": "inv:Invoice/cac:AccountingCustomerParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='TCKN') or cac:Person"
+    },
+    {
+      "code": "TR-UBL-0126",
+      "fingerprint": "502ef22a8edc168b",
+      "context": "inv:Invoice/cac:AccountingCustomerParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='TCKN') or not(cac:Person) or (string-length(normalize-space(string(cac:Person/cbc:FirstName))) != 0   and string-length(normalize-space(string(cac:Person/cbc:FamilyName))) != 0)"
+    },
+    {
+      "code": "TR-UBL-0127",
+      "fingerprint": "0cebf6bf4ffcd660",
+      "context": "inv:Invoice/cac:AccountingCustomerParty/cac:Party",
+      "test": "not(../../cbc:InvoiceTypeCode = 'SARJ' or ../../cbc:InvoiceTypeCode = 'SARJANLIK') or (count(cac:PartyIdentification/cbc:ID[@schemeID = 'PLAKA']) = 1 and cac:PartyIdentification[cbc:ID[@schemeID = 'PLAKA' and normalize-space(.) != '' and string-length(normalize-space(.)) <= 50 and matches(normalize-space(.), '^[A-Z0-9_-]+$')]])"
+    },
+    {
+      "code": "TR-UBL-0128",
+      "fingerprint": "5bfcb8de7f7c398e",
+      "context": "inv:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode",
+      "test": "contains($TaxType, concat(',',.,','))"
+    },
+    {
+      "code": "TR-UBL-0129",
+      "fingerprint": "fa3ee2621f089ca4",
+      "context": "inv:Invoice/cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode",
+      "test": "contains($TaxType, concat(',',.,','))"
+    },
+    {
+      "code": "TR-UBL-0130",
+      "fingerprint": "4506f09b1eaef40d",
+      "context": "inv:Invoice/cac:TaxTotal/cac:TaxSubtotal",
+      "test": "../../cbc:InvoiceTypeCode = 'IADE' or ../../cbc:InvoiceTypeCode = 'YTBIADE' or ../../cbc:InvoiceTypeCode = 'IHRACKAYITLI' or ../../cbc:InvoiceTypeCode = 'OZELMATRAH' or ../../cbc:InvoiceTypeCode = 'SGK' or ../../cbc:InvoiceTypeCode = 'KONAKLAMAVERGISI' or not(cbc:TaxAmount = 0) or not(cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode = '0015') or string-length(normalize-space(cac:TaxCategory/cbc:TaxExemptionReason)) > 0 "
+    },
+    {
+      "code": "TR-UBL-0131",
+      "fingerprint": "637a4706f553306a",
+      "context": "inv:Invoice/cac:TaxTotal",
+      "test": "not((../cbc:ProfileID = 'YATIRIMTESVIK' or (../cbc:ProfileID='EARSIVFATURA' and contains($YatirimTesvikEArsivInvoiceTypeCodeList,  concat(',',../cbc:InvoiceTypeCode,',')))) and not(../cbc:InvoiceTypeCode = 'IADE' or ../cbc:InvoiceTypeCode = 'TEVKIFATIADE' or ../cbc:InvoiceTypeCode = 'YTBIADE' or ../cbc:InvoiceTypeCode = 'YTBTEVKIFATIADE')) or (count(cac:TaxSubtotal[cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode = '0015' and number(cbc:TaxAmount) > 0 and number(cbc:Percent) > 0]) = count(cac:TaxSubtotal[cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode = '0015']) and count(cac:TaxSubtotal[cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode = '0015' and number(cbc:TaxAmount) > 0 and number(cbc:Percent) > 0]) > 0)"
+    },
+    {
+      "code": "TR-UBL-0132",
+      "fingerprint": "f8b699a66bc04809",
+      "context": "inv:Invoice/cac:TaxTotal",
+      "test": "not((not(../cbc:ProfileID = 'TEMELFATURA' or ../cbc:ProfileID = 'TICARIFATURA' or ../cbc:ProfileID = 'EARSIVFATURA') or ((../cbc:InvoiceTypeCode = 'ISTISNA' or ../cbc:InvoiceTypeCode = 'IHRACKAYITLI') or (../cbc:ProfileID = 'EARSIVFATURA' and starts-with(../cbc:InvoiceTypeCode, 'YTB')))) and cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReasonCode = 555)"
+    },
+    {
+      "code": "TR-UBL-0133",
+      "fingerprint": "b8477581b7a65190",
+      "context": "inv:Invoice/cac:TaxTotal",
+      "test": "not(cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReasonCode = '555') or (not(../cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal[cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode = '0015' and (number(cbc:Percent) = 0 or number(cbc:TaxAmount) = 0)]) and not(cac:TaxSubtotal[cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode = '0015' and (number(cbc:Percent) = 0 or number(cbc:TaxAmount) = 0)]))"
+    },
+    {
+      "code": "TR-UBL-0134",
+      "fingerprint": "44b51785c4a55c9b",
+      "context": "inv:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory",
+      "test": "not(cbc:TaxExemptionReason) or not(../../../cbc:UBLVersionID ='2.1') or (string-length(normalize-space(string(cbc:TaxExemptionReason)))) > 0"
+    },
+    {
+      "code": "TR-UBL-0135",
+      "fingerprint": "30a9640ed205ec8a",
+      "context": "inv:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory",
+      "test": "not(cbc:TaxExemptionReason) or not(../../../cbc:UBLVersionID ='2.1') or (string-length(normalize-space(string(cbc:TaxExemptionReasonCode)))) != 0 and (contains($TaxExemptionReasonCodeType, concat(',',cbc:TaxExemptionReasonCode,',')) or (contains($YatirimTesvikTaxExemptionReasonCodeType, concat(',',cbc:TaxExemptionReasonCode,',')) and (../../../cbc:ProfileID = 'YATIRIMTESVIK' or contains($YatirimTesvikEArsivInvoiceTypeCodeList, concat(',',../../../cbc:InvoiceTypeCode,',')))))"
+    },
+    {
+      "code": "TR-UBL-0136",
+      "fingerprint": "420aa33d9a302d2e",
+      "context": "inv:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory",
+      "test": "not(../../../cbc:UBLVersionID ='2.1') or not(cbc:TaxExemptionReasonCode != 555 and contains($istisnaTaxExemptionReasonCodeType, concat(',',cbc:TaxExemptionReasonCode,','))) or ../../../cbc:InvoiceTypeCode = 'ISTISNA' or ../../../cbc:InvoiceTypeCode = 'IADE' or ../../../cbc:InvoiceTypeCode = 'IHRACKAYITLI' or ../../../cbc:InvoiceTypeCode = 'SGK' or ../../../cbc:InvoiceTypeCode = 'YTBISTISNA' or ../../../cbc:InvoiceTypeCode = 'YTBIADE'"
+    },
+    {
+      "code": "TR-UBL-0137",
+      "fingerprint": "3eb1db82fd7d5552",
+      "context": "inv:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory",
+      "test": "not(../../../cbc:UBLVersionID ='2.1') or not(contains($ozelMatrahTaxExemptionReasonCodeType, concat(',',cbc:TaxExemptionReasonCode,','))) or ../../../cbc:InvoiceTypeCode = 'OZELMATRAH' or ../../../cbc:InvoiceTypeCode = 'IADE' or ../../../cbc:InvoiceTypeCode = 'SGK'"
+    },
+    {
+      "code": "TR-UBL-0138",
+      "fingerprint": "68fcec6aeba15dd5",
+      "context": "inv:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory",
+      "test": "not(../../../cbc:UBLVersionID ='2.1') or not(contains($ihracExemptionReasonCodeType, concat(',',cbc:TaxExemptionReasonCode,','))) or ../../../cbc:InvoiceTypeCode = 'IHRACKAYITLI' or ../../../cbc:InvoiceTypeCode = 'IADE' or ../../../cbc:InvoiceTypeCode = 'SGK' "
+    },
+    {
+      "code": "TR-UBL-0139",
+      "fingerprint": "d4348a9d23b7ecf6",
+      "context": "inv:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory",
+      "test": "not(../../../cbc:InvoiceTypeCode = 'IHRACKAYITLI' and cbc:TaxExemptionReasonCode = '702') or (count(../../../cac:InvoiceLine/cac:Delivery/cac:Shipment[cac:GoodsItem/cbc:RequiredCustomsID[string-length(normalize-space(string(text()))) = 12] and cac:TransportHandlingUnit/cac:CustomsDeclaration/cac:IssuerParty/cac:PartyIdentification/cbc:ID[@schemeID='ALICIDIBSATIRKOD' and string-length(normalize-space(string(text()))) = 11]]) = count(../../../cac:InvoiceLine))"
+    },
+    {
+      "code": "TR-UBL-0140",
+      "fingerprint": "ca7423310e8267ed",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not(../cbc:ProfileID='IHRACAT') or string-length(normalize-space(string(cac:Price/cbc:PriceAmount))) != 0"
+    },
+    {
+      "code": "TR-UBL-0141",
+      "fingerprint": "b77b47b9693c7e69",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not(../cbc:ProfileID='IHRACAT') or string-length(normalize-space(string(cbc:LineExtensionAmount))) != 0"
+    },
+    {
+      "code": "TR-UBL-0142",
+      "fingerprint": "564c5b8da69af9f4",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not(../cbc:ProfileID='IHRACAT') or count(cac:Delivery/cac:DeliveryTerms/cbc:ID[@schemeID='INCOTERMS']) or count(../cac:Delivery/cac:DeliveryTerms/cbc:ID[@schemeID='INCOTERMS']) > 0 "
+    },
+    {
+      "code": "TR-UBL-0143",
+      "fingerprint": "f2d19902c9b2abc1",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not(../cbc:ProfileID='IHRACAT') or cac:Delivery/cac:DeliveryAddress or ../cac:Delivery/cac:DeliveryAddress"
+    },
+    {
+      "code": "TR-UBL-0144",
+      "fingerprint": "43cf89a33385e7c9",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not(../cbc:ProfileID='IHRACAT') or string-length(normalize-space(string(cac:Delivery/cac:Shipment/cac:ShipmentStage/cbc:TransportModeCode))) != 0 or string-length(normalize-space(string(../cac:Delivery/cac:Shipment/cac:ShipmentStage/cbc:TransportModeCode))) != 0"
+    },
+    {
+      "code": "TR-UBL-0145",
+      "fingerprint": "7e75fdf0023d20eb",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not(../cbc:ProfileID='IHRACAT') or string-length(normalize-space(string(cac:Delivery/cac:Shipment/cac:GoodsItem/cbc:RequiredCustomsID))) != 0"
+    },
+    {
+      "code": "TR-UBL-0146",
+      "fingerprint": "d972a522a81cb4d2",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not(../cbc:ProfileID='IHRACAT') or string-length(normalize-space(string(cbc:InvoicedQuantity))) != 0"
+    },
+    {
+      "code": "TR-UBL-0147",
+      "fingerprint": "a7f146be351e5618",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not(cac:Delivery/cac:DeliveryTerms/cbc:ID[@schemeID='INCOTERMS']) or contains($DeliveryTermCodeList, concat(',',cac:Delivery/cac:DeliveryTerms/cbc:ID,','))"
+    },
+    {
+      "code": "TR-UBL-0148",
+      "fingerprint": "3fe18a6c8e58b8c4",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not(exists(cac:Delivery/cac:Shipment/cac:TransportHandlingUnit/cac:ActualPackage/cbc:PackagingTypeCode)) or contains($PackageTypeCodeList, concat(',',cac:Delivery/cac:Shipment/cac:TransportHandlingUnit/cac:ActualPackage/cbc:PackagingTypeCode,','))"
+    },
+    {
+      "code": "TR-UBL-0149",
+      "fingerprint": "f688991837a72918",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not(exists(cac:Delivery/cac:Shipment/cac:ShipmentStage/cbc:TransportModeCode)) or contains($TransportModeCodeList, concat(',',cac:Delivery/cac:Shipment/cac:ShipmentStage/cbc:TransportModeCode,','))"
+    },
+    {
+      "code": "TR-UBL-0150",
+      "fingerprint": "d2c83dae3fac001f",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not(../cbc:ProfileID='ILAC_TIBBICIHAZ') or count(cac:Item/cac:AdditionalItemIdentification/cbc:ID[(@schemeID = 'ILAC' or @schemeID = 'TIBBICIHAZ' or @schemeID = 'DIGER') and (string-length(normalize-space())) != 0]) > 0"
+    },
+    {
+      "code": "TR-UBL-0151",
+      "fingerprint": "75284ff26e7f58a7",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not(../cbc:InvoiceTypeCode = 'TEKNOLOJIDESTEK') or cac:Item/cac:AdditionalItemIdentification/cbc:ID[@schemeID = 'TELEFON' or @schemeID = 'TABLET_PC']"
+    },
+    {
+      "code": "TR-UBL-0152",
+      "fingerprint": "5ab1adc73a62193c",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not(../cbc:InvoiceTypeCode = 'IHRACKAYITLI' and ../cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReasonCode = '702') or count(cac:Delivery/cac:Shipment/cac:TransportHandlingUnit/cac:CustomsDeclaration/cac:IssuerParty/cac:PartyIdentification/cbc:ID[@schemeID and not(contains(concat(',', $IhracKayitliPartyIdentificationIDType, ','), concat(',', @schemeID, ',')))]) = 0"
+    },
+    {
+      "code": "TR-UBL-0153",
+      "fingerprint": "4e633499cf3df619",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not(../cbc:ProfileID = 'YATIRIMTESVIK' or (../cbc:ProfileID='EARSIVFATURA' and contains($YatirimTesvikEArsivInvoiceTypeCodeList,  concat(',',../cbc:InvoiceTypeCode,',')))) or count(cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode) > 0"
+    },
+    {
+      "code": "TR-UBL-0154",
+      "fingerprint": "5070822998819090",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not(../cbc:ProfileID = 'YATIRIMTESVIK' or (../cbc:ProfileID='EARSIVFATURA' and contains($YatirimTesvikEArsivInvoiceTypeCodeList,  concat(',',../cbc:InvoiceTypeCode,',')))) or contains($YatirimTesvikItemClassificationCodeList, concat(',',cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode,','))"
+    },
+    {
+      "code": "TR-UBL-0155",
+      "fingerprint": "aa999a2019e192eb",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not((../cbc:ProfileID = 'YATIRIMTESVIK' and ../cbc:InvoiceTypeCode = 'ISTISNA') or (../cbc:ProfileID = 'EARSIVFATURA' and ../cbc:InvoiceTypeCode = 'YTBISTISNA')) or contains(',01,02,', concat(',',cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode,','))"
+    },
+    {
+      "code": "TR-UBL-0156",
+      "fingerprint": "9f4653951777e348",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not((../cbc:ProfileID = 'YATIRIMTESVIK' and ../cbc:InvoiceTypeCode = 'ISTISNA') or (../cbc:ProfileID = 'EARSIVFATURA' and ../cbc:InvoiceTypeCode = 'YTBISTISNA')) or count(cac:TaxTotal/cac:TaxSubtotal[cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode = '0015' and cbc:CalculationSequenceNumeric = '-1']) > 0"
+    },
+    {
+      "code": "TR-UBL-0157",
+      "fingerprint": "b8247acdc0c242d6",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not(((../cbc:ProfileID = 'YATIRIMTESVIK' and ../cbc:InvoiceTypeCode = 'ISTISNA') or (../cbc:ProfileID = 'EARSIVFATURA' and ../cbc:InvoiceTypeCode = 'YTBISTISNA')) and cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode = '01') or count(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/cbc:TaxTypeCode = '0015' and cbc:TaxExemptionReasonCode = '308']) > 0"
+    },
+    {
+      "code": "TR-UBL-0158",
+      "fingerprint": "9296596f21c6c394",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not(((../cbc:ProfileID = 'YATIRIMTESVIK' and ../cbc:InvoiceTypeCode = 'ISTISNA') or (../cbc:ProfileID = 'EARSIVFATURA' and ../cbc:InvoiceTypeCode = 'YTBISTISNA')) and cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode = '02') or count(cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cac:TaxScheme/cbc:TaxTypeCode = '0015' and cbc:TaxExemptionReasonCode = '339']) > 0"
+    },
+    {
+      "code": "TR-UBL-0159",
+      "fingerprint": "eb13c714ada3aa60",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not((../cbc:ProfileID = 'YATIRIMTESVIK' or (../cbc:ProfileID='EARSIVFATURA' and contains($YatirimTesvikEArsivInvoiceTypeCodeList,  concat(',',../cbc:InvoiceTypeCode,',')))) and cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode = '01') or (string-length(normalize-space(string(cac:Item/cbc:ModelName))) != 0 and string-length(normalize-space(string(cac:Item/cac:ItemInstance/cbc:ProductTraceID))) != 0 and string-length(normalize-space(string(cac:Item/cac:ItemInstance/cbc:SerialID))) != 0)"
+    },
+    {
+      "code": "TR-UBL-0160",
+      "fingerprint": "f7ff84af2f2eb1d4",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not((../cbc:ProfileID = 'YATIRIMTESVIK' or (../cbc:ProfileID='EARSIVFATURA' and contains($YatirimTesvikEArsivInvoiceTypeCodeList,  concat(',',../cbc:InvoiceTypeCode,',')))) and not(../cbc:InvoiceTypeCode = 'IADE' or ../cbc:InvoiceTypeCode = 'TEVKIFATIADE' or ../cbc:InvoiceTypeCode = 'YTBIADE' or ../cbc:InvoiceTypeCode = 'YTBTEVKIFATIADE')) or count(cac:TaxTotal/cac:TaxSubtotal[cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode = '0015' and number(cbc:TaxAmount) > 0 and number(cbc:Percent) > 0]) > 0"
+    },
+    {
+      "code": "TR-UBL-0161",
+      "fingerprint": "a812414b4bb76968",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not((../cbc:ProfileID = 'YATIRIMTESVIK' or (../cbc:ProfileID='EARSIVFATURA' and contains($YatirimTesvikEArsivInvoiceTypeCodeList,  concat(',',../cbc:InvoiceTypeCode,',')))) and (../cbc:InvoiceTypeCode = 'IADE' or ../cbc:InvoiceTypeCode = 'TEVKIFATIADE' or ../cbc:InvoiceTypeCode = 'YTBIADE' or ../cbc:InvoiceTypeCode = 'YTBTEVKIFATIADE')) or not(cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode = '03' or cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode = '04') or count(cac:TaxTotal/cac:TaxSubtotal[cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode = '0015' and number(cbc:TaxAmount) > 0]) > 0"
+    },
+    {
+      "code": "TR-UBL-0162",
+      "fingerprint": "44ce70c3fb666ca8",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not(../cbc:ProfileID = 'IDIS') or count(cac:Item/cac:AdditionalItemIdentification/cbc:ID[@schemeID='ETIKETNO' and string-length(.) = 9 and translate(substring(., 1, 2), 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz', '') = '' and translate(substring(., 3), '0123456789', '') = '']) > 0"
+    },
+    {
+      "code": "TR-UBL-0163",
+      "fingerprint": "57e03d17880984a6",
+      "context": "inv:Invoice/cac:InvoiceLine",
+      "test": "not(../cbc:InvoiceTypeCode = 'SARJANLIK') or count(cac:Item/cac:ItemInstance[normalize-space(cbc:SerialID) != '']) > 0"
+    },
+    {
+      "code": "TR-UBL-0164",
+      "fingerprint": "a9a9baa3589fb30a",
+      "context": "inv:Invoice/cac:InvoiceLine/cac:WithholdingTaxTotal/cac:TaxSubtotal",
+      "test": "(string-length(normalize-space(string(cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode)))) != 0 and             (string-length(normalize-space(string(cbc:Percent)))) != 0"
+    },
+    {
+      "code": "TR-UBL-0165",
+      "fingerprint": "9909a989b1c9ce66",
+      "context": "inv:Invoice/cac:InvoiceLine/cac:WithholdingTaxTotal/cac:TaxSubtotal",
+      "test": "contains($WithholdingTaxType, concat(',',cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode,','))"
+    },
+    {
+      "code": "TR-UBL-0166",
+      "fingerprint": "f2999b0bd8633dcb",
+      "context": "inv:Invoice/cac:InvoiceLine/cac:WithholdingTaxTotal/cac:TaxSubtotal",
+      "test": "contains($WithholdingTaxTypeWithPercent, concat(',',cac:TaxCategory/cac:TaxScheme/cbc:TaxTypeCode,cbc:Percent,','))"
+    },
+    {
+      "code": "TR-UBL-0167",
+      "fingerprint": "c978d17109e5b7c6",
+      "context": "inv:Invoice/cac:InvoiceLine/cbc:InvoicedQuantity",
+      "test": "count(@unitCode)=1"
+    },
+    {
+      "code": "TR-UBL-0168",
+      "fingerprint": "13ff7bc4718a3ffc",
+      "context": "inv:Invoice/cac:LegalMonetaryTotal/cbc:LineExtensionAmount",
+      "test": "matches(.,'^(\\s)*?[0-9][0-9]{0,16}(,[0-9]{3})*(\\.[0-9]{1,2}(\\s)*?)?(\\s)*?$')"
+    },
+    {
+      "code": "TR-UBL-0169",
+      "fingerprint": "c315b159588e574c",
+      "context": "inv:Invoice/cac:LegalMonetaryTotal/cbc:TaxExclusiveAmount",
+      "test": "matches(.,'^(\\s)*?[0-9][0-9]{0,16}(,[0-9]{3})*(\\.[0-9]{1,2}(\\s)*?)?(\\s)*?$')"
+    },
+    {
+      "code": "TR-UBL-0170",
+      "fingerprint": "d4f36713ae7c98ce",
+      "context": "inv:Invoice/cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount",
+      "test": "matches(.,'^(\\s)*?[0-9][0-9]{0,16}(,[0-9]{3})*(\\.[0-9]{1,2}(\\s)*?)?(\\s)*?$')"
+    },
+    {
+      "code": "TR-UBL-0171",
+      "fingerprint": "396454d9207ae9c2",
+      "context": "inv:Invoice/cac:LegalMonetaryTotal/cbc:AllowanceTotalAmount",
+      "test": "matches(.,'^(\\s)*?[0-9][0-9]{0,16}(,[0-9]{3})*(\\.[0-9]{1,2}(\\s)*?)?(\\s)*?$')"
+    },
+    {
+      "code": "TR-UBL-0172",
+      "fingerprint": "d0c35af964dc1ad7",
+      "context": "inv:Invoice/cac:LegalMonetaryTotal/cbc:PayableAmount",
+      "test": "matches(.,'^(\\s)*?[0-9][0-9]{0,16}(,[0-9]{3})*(\\.[0-9]{1,2}(\\s)*?)?(\\s)*?$')"
+    },
+    {
+      "code": "TR-UBL-0173",
+      "fingerprint": "1a3da60800ee6b38",
+      "context": "inv:Invoice/ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature/ds:SignedInfo/ds:Reference/ds:Transforms",
+      "test": "count(ds:Transform) <= 1"
+    },
+    {
+      "code": "TR-UBL-0174",
+      "fingerprint": "a4454e32040a4a82",
+      "context": "inv:Invoice/cac:TaxTotal/cbc:TaxAmount",
+      "test": "matches(.,'^(\\s)*?[0-9][0-9]{0,16}(,[0-9]{3})*(\\.[0-9]{1,2}(\\s)*?)?(\\s)*?$')"
+    },
+    {
+      "code": "TR-UBL-0175",
+      "fingerprint": "f49e1b0f53f2e74b",
+      "context": "inv:Invoice/cac:Signature/cac:SignatoryParty",
+      "test": "count(cac:PartyIdentification/cbc:ID[@schemeID='TCKN']) > 0 or count(cac:PartyIdentification/cbc:ID[@schemeID='VKN']) > 0"
+    },
+    {
+      "code": "TR-UBL-0176",
+      "fingerprint": "183fb1712a4338f5",
+      "context": "inv:Invoice/cac:PaymentMeans/cbc:PaymentMeansCode",
+      "test": "not(../../cbc:UBLVersionID = '2.1') or contains($PaymentMeansCodeTypeList, concat(',',.,','))"
+    },
+    {
+      "code": "TR-UBL-0177",
+      "fingerprint": "8d97ff8b737785d3",
+      "context": "inv:Invoice/cac:BillingReference/cac:AdditionalDocumentReference",
+      "test": "not(cbc:DocumentTypeCode = 'OKCBF') or cbc:DocumentType = 'OKCBilgiFisi'"
+    },
+    {
+      "code": "TR-UBL-0178",
+      "fingerprint": "4c13b5f8c0e7cbe8",
+      "context": "inv:Invoice/cac:BillingReference/cac:AdditionalDocumentReference",
+      "test": "not(cbc:DocumentType = 'OKCBilgiFisi') or cbc:DocumentTypeCode = 'OKCBF'"
+    },
+    {
+      "code": "TR-UBL-0179",
+      "fingerprint": "e35a773308bb6d60",
+      "context": "inv:Invoice/cac:BillingReference/cac:AdditionalDocumentReference",
+      "test": "not(cbc:DocumentTypeCode = 'OKCBF') or (string-length(normalize-space(string(cbc:IssueDate)))) != 0"
+    },
+    {
+      "code": "TR-UBL-0180",
+      "fingerprint": "c2fd7f285d04b459",
+      "context": "inv:Invoice/cac:BillingReference/cac:AdditionalDocumentReference",
+      "test": "not(cbc:DocumentTypeCode = 'OKCBF') or (string-length(normalize-space(string(cbc:ID)))) != 0"
+    },
+    {
+      "code": "TR-UBL-0181",
+      "fingerprint": "4f29fbbb13d00aca",
+      "context": "inv:Invoice/cac:BillingReference/cac:AdditionalDocumentReference",
+      "test": "not(cbc:DocumentTypeCode = 'OKCBF') or contains($DocumentDescriptionType, concat(',',cbc:DocumentDescription,','))"
+    },
+    {
+      "code": "TR-UBL-0182",
+      "fingerprint": "a988bb541ba46538",
+      "context": "inv:Invoice/cac:BillingReference/cac:AdditionalDocumentReference",
+      "test": "not(cbc:DocumentTypeCode = 'OKCBF') or (string-length(normalize-space(string(cac:Attachment/cac:ExternalReference/cbc:URI)))) != 0"
+    },
+    {
+      "code": "TR-UBL-0183",
+      "fingerprint": "d855c814c6cb49b0",
+      "context": "inv:Invoice/cac:BillingReference/cac:AdditionalDocumentReference",
+      "test": "not(cbc:DocumentTypeCode = 'OKCBF') or (string-length(normalize-space(string(cac:ValidityPeriod/cbc:StartDate)))) != 0"
+    },
+    {
+      "code": "TR-UBL-0184",
+      "fingerprint": "bfaf9f1fa46355e0",
+      "context": "inv:Invoice/cac:BillingReference/cac:AdditionalDocumentReference",
+      "test": "not(cbc:DocumentTypeCode = 'OKCBF') or cac:ValidityPeriod/cbc:StartDate = cbc:IssueDate"
+    },
+    {
+      "code": "TR-UBL-0185",
+      "fingerprint": "66bf1a308a7c0b70",
+      "context": "inv:Invoice/cac:BillingReference/cac:AdditionalDocumentReference",
+      "test": "not(cbc:DocumentTypeCode = 'OKCBF') or (string-length(normalize-space(string(cac:IssuerParty/cbc:EndpointID)))) != 0"
+    },
+    {
+      "code": "TR-UBL-0186",
+      "fingerprint": "0dfcfc7ef7d6b7f0",
+      "context": "inv:Invoice/cbc:ProfileID",
+      "test": "not($receiverAlias = 'urn:mail:yolcuberaberpk@gtb.gov.tr') or (.='YOLCUBERABERFATURA')"
+    },
+    {
+      "code": "TR-UBL-0187",
+      "fingerprint": "a4dc669a79cacb48",
+      "context": "inv:Invoice/cbc:ProfileID",
+      "test": "not($receiverAlias = 'urn:mail:ihracatpk@gtb.gov.tr') or (.='IHRACAT') or (.='OZELFATURA')"
+    },
+    {
+      "code": "TR-UBL-0188",
+      "fingerprint": "c7820c286e18c574",
+      "context": "inv:Invoice/cbc:ProfileID",
+      "test": "not(.='YOLCUBERABERFATURA') or (../cac:BuyerCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID='TAXFREE' and ../cac:BuyerCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID/@schemeID='PARTYTYPE')"
+    },
+    {
+      "code": "TR-UBL-0189",
+      "fingerprint": "8ff267e22fa792bb",
+      "context": "inv:Invoice/cbc:ProfileID",
+      "test": "not(.='IHRACAT') or (../cac:BuyerCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID='EXPORT' and ../cac:BuyerCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID/@schemeID='PARTYTYPE')"
+    },
+    {
+      "code": "TR-UBL-0190",
+      "fingerprint": "1f74eb1eb006f916",
+      "context": "inv:Invoice/cbc:ProfileID",
+      "test": "not(.='KAMU') or matches(../cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID,'^TR\\d{7}[A-Z0-9]{17}$')"
+    },
+    {
+      "code": "TR-UBL-0191",
+      "fingerprint": "d570d5e5baa7b792",
+      "context": "inv:Invoice/cac:BuyerCustomerParty",
+      "test": "not(cac:Party/cac:PartyIdentification/cbc:ID = 'TAXFREE') or not(cac:Party/cac:PartyIdentification/cbc:ID/@schemeID='PARTYTYPE') or contains($CountryCodeList, concat(',',cac:Party/cac:Person/cbc:NationalityID,','))"
+    },
+    {
+      "code": "TR-UBL-0192",
+      "fingerprint": "b1d310fe9cfbc150",
+      "context": "inv:Invoice/cac:BuyerCustomerParty",
+      "test": "not(cac:Party/cac:PartyIdentification/cbc:ID = 'TAXFREE') or not(cac:Party/cac:PartyIdentification/cbc:ID/@schemeID='PARTYTYPE') or (string-length(normalize-space(string(cac:Party/cac:Person/cac:IdentityDocumentReference/cbc:ID)))) !=0"
+    },
+    {
+      "code": "TR-UBL-0193",
+      "fingerprint": "eb9dd30527d24e51",
+      "context": "inv:Invoice/cac:BuyerCustomerParty",
+      "test": "not(../cbc:ProfileID='IHRACAT') or string-length(normalize-space(string(cac:Party/cac:PartyLegalEntity/cbc:RegistrationName))) != 0"
+    },
+    {
+      "code": "TR-UBL-0194",
+      "fingerprint": "6586b2c20985fa6f",
+      "context": "apr:ApplicationResponse/ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature",
+      "test": "ds:SignedInfo/ds:Reference/ds:Transforms"
+    },
+    {
+      "code": "TR-UBL-0195",
+      "fingerprint": "8a0452e51ab9773b",
+      "context": "apr:ApplicationResponse/ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature",
+      "test": "ds:KeyInfo"
+    },
+    {
+      "code": "TR-UBL-0196",
+      "fingerprint": "b3af3ba4bccdc06f",
+      "context": "apr:ApplicationResponse/ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature",
+      "test": "not(ds:KeyInfo) or ds:KeyInfo/ds:X509Data"
+    },
+    {
+      "code": "TR-UBL-0197",
+      "fingerprint": "664ec5a6aee3f17a",
+      "context": "apr:ApplicationResponse/ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature",
+      "test": "ds:Object"
+    },
+    {
+      "code": "TR-UBL-0198",
+      "fingerprint": "a00c6fc166b49af4",
+      "context": "apr:ApplicationResponse/ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature",
+      "test": "not(ds:Object) or ds:Object/xades:QualifyingProperties/xades:SignedProperties/xades:SignedSignatureProperties/xades:SigningTime"
+    },
+    {
+      "code": "TR-UBL-0199",
+      "fingerprint": "ac5708726aec581a",
+      "context": "apr:ApplicationResponse/ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature",
+      "test": "not(ds:Object) or ds:Object/xades:QualifyingProperties/xades:SignedProperties/xades:SignedSignatureProperties/xades:SigningCertificate"
+    },
+    {
+      "code": "TR-UBL-0200",
+      "fingerprint": "cfbcf6f3d9ea9641",
+      "context": "apr:ApplicationResponse/ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature/ds:KeyInfo/ds:X509Data",
+      "test": "ds:X509Certificate"
+    },
+    {
+      "code": "TR-UBL-0201",
+      "fingerprint": "a57736cb52285fef",
+      "context": "apr:ApplicationResponse/ext:UBLExtensions/ext:UBLExtension/ext:ExtensionContent/ds:Signature/ds:KeyInfo/ds:X509Data/ds:X509SubjectName",
+      "test": "string-length(normalize-space(.)) != 0 "
+    },
+    {
+      "code": "TR-UBL-0202",
+      "fingerprint": "5c8537790eab8f28",
+      "context": "apr:ApplicationResponse",
+      "test": "cbc:UBLVersionID = '2.1'"
+    },
+    {
+      "code": "TR-UBL-0203",
+      "fingerprint": "74182843de222f3b",
+      "context": "apr:ApplicationResponse",
+      "test": "cbc:CustomizationID = 'TR1.2' or cbc:CustomizationID = 'TR1.2.1'"
+    },
+    {
+      "code": "TR-UBL-0204",
+      "fingerprint": "63524502a6cd1fc6",
+      "context": "apr:ApplicationResponse",
+      "test": "not($responseCode = 'S_APR') or cbc:ProfileID = 'UBL-TR-PROFILE-1'"
+    },
+    {
+      "code": "TR-UBL-0205",
+      "fingerprint": "ba5038f17fba8287",
+      "context": "apr:ApplicationResponse",
+      "test": "not(@xsi:schemaLocation) or contains(@xsi:schemaLocation,'UBL-ApplicationResponse-2.1.xsd')"
+    },
+    {
+      "code": "TR-UBL-0206",
+      "fingerprint": "81305b5d0c0668ed",
+      "context": "apr:ApplicationResponse",
+      "test": "not($responseCode = 'KABUL' or $responseCode = 'RED' or $responseCode = 'IADE') or (cbc:ProfileID = 'TICARIFATURA' or cbc:ProfileID = 'IHRACAT')"
+    },
+    {
+      "code": "TR-UBL-0207",
+      "fingerprint": "548127a28d8cf7e1",
+      "context": "apr:ApplicationResponse",
+      "test": "string-length(normalize-space(string(cbc:ID))) != 0"
+    },
+    {
+      "code": "TR-UBL-0208",
+      "fingerprint": "9c17eaf19555d4e3",
+      "context": "apr:ApplicationResponse",
+      "test": "not(cbc:ProfileID!='IHRACAT') or not($responseCode = 'KABUL' or $responseCode = 'RED' or $responseCode = 'IADE') or cac:Signature"
+    },
+    {
+      "code": "TR-UBL-0209",
+      "fingerprint": "f1c2c0e1cf47b53f",
+      "context": "apr:ApplicationResponse",
+      "test": "not(cbc:ProfileID!='IHRACAT') or not($responseCode = 'KABUL' or $responseCode = 'RED' or $responseCode = 'IADE') or ext:UBLExtensions"
+    },
+    {
+      "code": "TR-UBL-0210",
+      "fingerprint": "ed0d07c2d694c4f0",
+      "context": "apr:ApplicationResponse",
+      "test": "count(cac:DocumentResponse) = 1"
+    },
+    {
+      "code": "TR-UBL-0211",
+      "fingerprint": "a3ac77116c0a433c",
+      "context": "apr:ApplicationResponse",
+      "test": "count(cac:Signature) <= 1"
+    },
+    {
+      "code": "TR-UBL-0212",
+      "fingerprint": "8b45bff9ece127c5",
+      "context": "apr:ApplicationResponse/cac:Signature",
+      "test": "cbc:ID/@schemeID='VKN_TCKN'"
+    },
+    {
+      "code": "TR-UBL-0213",
+      "fingerprint": "ae72614e00fe5a68",
+      "context": "apr:ApplicationResponse/cac:Signature",
+      "test": "not(cbc:ID/@schemeID='VKN_TCKN') or string-length(cbc:ID) = 11 or string-length(cbc:ID) = 10"
+    },
+    {
+      "code": "TR-UBL-0214",
+      "fingerprint": "aeb8c826e94531e3",
+      "context": "apr:ApplicationResponse/cbc:UUID",
+      "test": "matches(.,'^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$')"
+    },
+    {
+      "code": "TR-UBL-0215",
+      "fingerprint": "e47ca38e2e05cbb8",
+      "context": "apr:ApplicationResponse/cac:SenderParty/cac:PartyIdentification/cbc:ID",
+      "test": "contains($PartyIdentificationIDType, concat(',',@schemeID,','))"
+    },
+    {
+      "code": "TR-UBL-0216",
+      "fingerprint": "612dac7355d7da8b",
+      "context": "apr:ApplicationResponse/cac:SenderParty/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='VKN') or string-length(cbc:ID)=10"
+    },
+    {
+      "code": "TR-UBL-0217",
+      "fingerprint": "fc8a151fa8d6ee89",
+      "context": "apr:ApplicationResponse/cac:SenderParty/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='TCKN') or string-length(cbc:ID)=11"
+    },
+    {
+      "code": "TR-UBL-0218",
+      "fingerprint": "f1575e72c069607d",
+      "context": "apr:ApplicationResponse/cac:SenderParty/cac:PartyIdentification",
+      "test": "not($responseCode = 'S_APR') or not(cbc:ID/@schemeID='VKN') or not(string-length(cbc:ID)=10) or not($senderId) or $senderId = cbc:ID"
+    },
+    {
+      "code": "TR-UBL-0219",
+      "fingerprint": "3df1c07b7f7953d7",
+      "context": "apr:ApplicationResponse/cac:SenderParty/cac:PartyIdentification",
+      "test": "not($responseCode = 'S_APR') or not(cbc:ID/@schemeID='TCKN') or not(string-length(cbc:ID)=11) or not($senderId) or $senderId = cbc:ID"
+    },
+    {
+      "code": "TR-UBL-0220",
+      "fingerprint": "358656b02ce39055",
+      "context": "apr:ApplicationResponse/cac:SenderParty/cac:PartyIdentification",
+      "test": "not($responseCode = 'KABUL' or $responseCode = 'RED' or $responseCode = 'IADE') or not(cbc:ID/@schemeID='VKN') or not(string-length(cbc:ID)=10) or not($senderId) or $senderId = cbc:ID"
+    },
+    {
+      "code": "TR-UBL-0221",
+      "fingerprint": "0c1d75ab1001d870",
+      "context": "apr:ApplicationResponse/cac:SenderParty/cac:PartyIdentification",
+      "test": "not($responseCode = 'KABUL' or $responseCode = 'RED' or $responseCode = 'IADE') or not(cbc:ID/@schemeID='TCKN') or not(string-length(cbc:ID)=11) or not($senderId) or $senderId = cbc:ID"
+    },
+    {
+      "code": "TR-UBL-0222",
+      "fingerprint": "0b31b4bc9c21ff3c",
+      "context": "apr:ApplicationResponse/cac:SenderParty",
+      "test": "count(cac:PartyIdentification/cbc:ID[@schemeID='TCKN'])=1 or count(cac:PartyIdentification/cbc:ID[@schemeID='VKN'])=1"
+    },
+    {
+      "code": "TR-UBL-0223",
+      "fingerprint": "57bf30142d64ae19",
+      "context": "apr:ApplicationResponse/cac:SenderParty",
+      "test": "not(count(cac:PartyIdentification/cbc:ID[@schemeID='TCKN'])=1 and count(cac:PartyIdentification/cbc:ID[@schemeID='VKN'])=1)"
+    },
+    {
+      "code": "TR-UBL-0224",
+      "fingerprint": "4c90ffb47d1fb97a",
+      "context": "apr:ApplicationResponse/cac:SenderParty",
+      "test": "not($responseCode = 'KABUL' or $responseCode = 'RED' or $responseCode = 'IADE') or not(cac:PartyIdentification/cbc:ID/@schemeID='VKN') or cac:PartyName"
+    },
+    {
+      "code": "TR-UBL-0225",
+      "fingerprint": "f307f8de64ab3ba6",
+      "context": "apr:ApplicationResponse/cac:SenderParty",
+      "test": "not($responseCode = 'KABUL' or $responseCode = 'RED' or $responseCode = 'IADE') or not(cac:PartyIdentification/cbc:ID/@schemeID='VKN') or not(cac:PartyName) or string-length(normalize-space(string(cac:PartyName/cbc:Name))) != 0"
+    },
+    {
+      "code": "TR-UBL-0226",
+      "fingerprint": "9ca9c099ac78234e",
+      "context": "apr:ApplicationResponse/cac:SenderParty",
+      "test": "not($responseCode = 'KABUL' or $responseCode = 'RED' or $responseCode = 'IADE') or not(cac:PartyIdentification/cbc:ID/@schemeID='TCKN') or cac:Person"
+    },
+    {
+      "code": "TR-UBL-0227",
+      "fingerprint": "4f63f6d6a57615df",
+      "context": "apr:ApplicationResponse/cac:SenderParty",
+      "test": "not($responseCode = 'KABUL' or $responseCode = 'RED' or $responseCode = 'IADE') or not(cac:PartyIdentification/cbc:ID/@schemeID='TCKN') or not(cac:Person) or (string-length(normalize-space(string(cac:Person/cbc:FirstName))) != 0   and string-length(normalize-space(string(cac:Person/cbc:FamilyName))) != 0)"
+    },
+    {
+      "code": "TR-UBL-0228",
+      "fingerprint": "a846b6161abc791f",
+      "context": "apr:ApplicationResponse/cac:SenderParty",
+      "test": "not(../cbc:ProfileID='IHRACAT') or not(../cac:DocumentResponse/cac:Response/cbc:ResponseCode='KABUL') or count(cac:PartyIdentification/cbc:ID[@schemeID='GTB_GCB_TESCILNO'])=1"
+    },
+    {
+      "code": "TR-UBL-0229",
+      "fingerprint": "fa46826916095468",
+      "context": "apr:ApplicationResponse/cac:SenderParty",
+      "test": "not(../cbc:ProfileID='IHRACAT') or not(../cac:DocumentResponse/cac:Response/cbc:ResponseCode='KABUL') or (count(cac:PartyIdentification/cbc:ID[@schemeID='GTB_FIILI_IHRACAT_TARIHI'])=1 and matches(cac:PartyIdentification/cbc:ID[@schemeID='GTB_FIILI_IHRACAT_TARIHI'],'^\\d{4}\\-(0?[1-9]|1[012])\\-(0?[1-9]|[12][0-9]|3[01])$'))"
+    },
+    {
+      "code": "TR-UBL-0230",
+      "fingerprint": "aaf42ff6c9a57152",
+      "context": "apr:ApplicationResponse/cac:ReceiverParty/cac:PartyIdentification/cbc:ID",
+      "test": "contains($PartyIdentificationIDType, concat(',',@schemeID,','))"
+    },
+    {
+      "code": "TR-UBL-0231",
+      "fingerprint": "d579d03452537ff9",
+      "context": "apr:ApplicationResponse/cac:ReceiverParty/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='VKN') or string-length(cbc:ID)=10"
+    },
+    {
+      "code": "TR-UBL-0232",
+      "fingerprint": "62d27b93839fd3bc",
+      "context": "apr:ApplicationResponse/cac:ReceiverParty/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='TCKN') or string-length(cbc:ID)=11"
+    },
+    {
+      "code": "TR-UBL-0233",
+      "fingerprint": "ad4ec6d4f156864f",
+      "context": "apr:ApplicationResponse/cac:ReceiverParty/cac:PartyIdentification",
+      "test": "not($responseCode = 'S_APR') or not(cbc:ID/@schemeID='VKN') or not(string-length(cbc:ID)=10) or not($receiverId) or $receiverId = cbc:ID"
+    },
+    {
+      "code": "TR-UBL-0234",
+      "fingerprint": "e8103d2fb7e50dee",
+      "context": "apr:ApplicationResponse/cac:ReceiverParty/cac:PartyIdentification",
+      "test": "not($responseCode = 'S_APR') or not(cbc:ID/@schemeID='TCKN') or not(string-length(cbc:ID)=11) or not($receiverId) or $receiverId = cbc:ID"
+    },
+    {
+      "code": "TR-UBL-0235",
+      "fingerprint": "c52c832708486369",
+      "context": "apr:ApplicationResponse/cac:ReceiverParty/cac:PartyIdentification",
+      "test": "not($responseCode = 'KABUL' or $responseCode = 'RED' or $responseCode = 'IADE') or not(cbc:ID/@schemeID='VKN') or not(string-length(cbc:ID)=10) or not($receiverId) or $receiverId = cbc:ID"
+    },
+    {
+      "code": "TR-UBL-0236",
+      "fingerprint": "2b669507a0c48e0d",
+      "context": "apr:ApplicationResponse/cac:ReceiverParty/cac:PartyIdentification",
+      "test": "not($responseCode = 'KABUL' or $responseCode = 'RED' or $responseCode = 'IADE') or not(cbc:ID/@schemeID='TCKN') or not(string-length(cbc:ID)=11) or not($receiverId) or $receiverId = cbc:ID"
+    },
+    {
+      "code": "TR-UBL-0237",
+      "fingerprint": "e0825b0acfb2339d",
+      "context": "apr:ApplicationResponse/cac:ReceiverParty",
+      "test": "count(cac:PartyIdentification/cbc:ID[@schemeID='TCKN'])=1 or count(cac:PartyIdentification/cbc:ID[@schemeID='VKN'])=1"
+    },
+    {
+      "code": "TR-UBL-0238",
+      "fingerprint": "d206fb16e77545b8",
+      "context": "apr:ApplicationResponse/cac:ReceiverParty",
+      "test": "not(count(cac:PartyIdentification/cbc:ID[@schemeID='TCKN'])=1 and count(cac:PartyIdentification/cbc:ID[@schemeID='VKN'])=1)"
+    },
+    {
+      "code": "TR-UBL-0239",
+      "fingerprint": "2e131938104354b6",
+      "context": "apr:ApplicationResponse/cac:ReceiverParty",
+      "test": "not($responseCode = 'KABUL' or $responseCode = 'RED' or $responseCode = 'IADE') or not(cac:PartyIdentification/cbc:ID/@schemeID='VKN') or cac:PartyName"
+    },
+    {
+      "code": "TR-UBL-0240",
+      "fingerprint": "5367c33d3b4f8c20",
+      "context": "apr:ApplicationResponse/cac:ReceiverParty",
+      "test": "not($responseCode = 'KABUL' or $responseCode = 'RED' or $responseCode = 'IADE') or not(cac:PartyIdentification/cbc:ID/@schemeID='VKN') or not(cac:PartyName) or string-length(normalize-space(string(cac:PartyName/cbc:Name))) != 0"
+    },
+    {
+      "code": "TR-UBL-0241",
+      "fingerprint": "5eb287b4e4768281",
+      "context": "apr:ApplicationResponse/cac:ReceiverParty",
+      "test": "not($responseCode = 'KABUL' or $responseCode = 'RED' or $responseCode = 'IADE') or not(cac:PartyIdentification/cbc:ID/@schemeID='TCKN') or cac:Person"
+    },
+    {
+      "code": "TR-UBL-0242",
+      "fingerprint": "40361522abaafae8",
+      "context": "apr:ApplicationResponse/cac:ReceiverParty",
+      "test": "not($responseCode = 'KABUL' or $responseCode = 'RED' or $responseCode = 'IADE') or not(cac:PartyIdentification/cbc:ID/@schemeID='TCKN') or not(cac:Person) or (string-length(normalize-space(string(cac:Person/cbc:FirstName))) != 0   and string-length(normalize-space(string(cac:Person/cbc:FamilyName))) != 0)"
+    },
+    {
+      "code": "TR-UBL-0243",
+      "fingerprint": "388f6f950755fa6e",
+      "context": "apr:ApplicationResponse/cac:DocumentResponse",
+      "test": "not($responseCode = 'S_APR') or count(cac:LineResponse) = 1"
+    },
+    {
+      "code": "TR-UBL-0244",
+      "fingerprint": "ac0e6b5a2d331f70",
+      "context": "apr:ApplicationResponse/cac:DocumentResponse",
+      "test": "not($responseCode = 'S_APR') or not(count(cac:LineResponse) = 1) or count(cac:LineResponse/cac:Response) = 1"
+    },
+    {
+      "code": "TR-UBL-0245",
+      "fingerprint": "f8d14b400e82ce3a",
+      "context": "apr:ApplicationResponse/cac:DocumentResponse",
+      "test": "not($responseCode = 'S_APR') or not(count(cac:LineResponse) = 1) or not(count(cac:LineResponse/cac:Response) = 1) or cac:LineResponse/cac:Response/cbc:ResponseCode"
+    },
+    {
+      "code": "TR-UBL-0246",
+      "fingerprint": "6ad154d95016d71c",
+      "context": "apr:ApplicationResponse/cac:DocumentResponse/cac:Response",
+      "test": "cbc:ResponseCode"
+    },
+    {
+      "code": "TR-UBL-0247",
+      "fingerprint": "f94528c36bfaae34",
+      "context": "apr:ApplicationResponse/cac:DocumentResponse/cac:Response",
+      "test": "not(cbc:ResponseCode) or contains($ResponseCodeType, concat(',',cbc:ResponseCode,','))"
+    },
+    {
+      "code": "TR-UBL-0248",
+      "fingerprint": "64890d04e8a9ef17",
+      "context": "apr:ApplicationResponse/cac:DocumentResponse/cac:Response",
+      "test": "not($envelopeType = 'POSTBOXENVELOPE') or ( cbc:ResponseCode = 'RED' or cbc:ResponseCode = 'KABUL' or cbc:ResponseCode = 'IADE' or cbc:ResponseCode = 'GUMRUKONAY' )"
+    },
+    {
+      "code": "TR-UBL-0249",
+      "fingerprint": "8cd63c98f240c68f",
+      "context": "apr:ApplicationResponse/cac:DocumentResponse/cac:LineResponse/cac:Response",
+      "test": "count(cbc:Description) = 1"
+    },
+    {
+      "code": "TR-UBL-0250",
+      "fingerprint": "f4fe5c0607392311",
+      "context": "apr:ApplicationResponse/cac:DocumentResponse/cac:LineResponse/cac:Response",
+      "test": "not($envelopeType = 'POSTBOXENVELOPE') or ( cbc:ResponseCode = 'RED' or cbc:ResponseCode = 'KABUL' or cbc:ResponseCode = 'IADE' or cbc:ResponseCode = 'GUMRUKONAY' )"
+    },
+    {
+      "code": "TR-UBL-0251",
+      "fingerprint": "1d65296b93eca9d7",
+      "context": "apr:ApplicationResponse/cac:DocumentResponse/cac:LineResponse/cac:Response",
+      "test": "not($envelopeType = 'SYSTEMENVELOPE') or contains($AppResponseCodeType, concat(',',cbc:ResponseCode,','))"
+    },
+    {
+      "code": "TR-UBL-0252",
+      "fingerprint": "9b3639abaa0edee3",
+      "context": "apr:ApplicationResponse/cac:DocumentResponse/cac:DocumentReference",
+      "test": "(string-length(normalize-space(string(cbc:DocumentTypeCode)))) != 0 "
+    },
+    {
+      "code": "TR-UBL-0253",
+      "fingerprint": "c8f505139777949c",
+      "context": "apr:ApplicationResponse/cac:DocumentResponse/cac:DocumentReference",
+      "test": "(string-length(normalize-space(string(cbc:DocumentType )))) != 0 "
+    },
+    {
+      "code": "TR-UBL-0254",
+      "fingerprint": "2223bf110d26a698",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea",
+      "test": "count(oa:Sender) = 1 "
+    },
+    {
+      "code": "TR-UBL-0255",
+      "fingerprint": "749af34d2abd156f",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea",
+      "test": "count(oa:Signature) = 1 "
+    },
+    {
+      "code": "TR-UBL-0256",
+      "fingerprint": "8f33ece927ce3171",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea/oa:Sender",
+      "test": "oa:LogicalID"
+    },
+    {
+      "code": "TR-UBL-0257",
+      "fingerprint": "2df83576f3d4ab68",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea/oa:Sender",
+      "test": "not(oa:LogicalID) or (string-length(normalize-space(oa:LogicalID)) = 10 or string-length(normalize-space(oa:LogicalID)) = 11)"
+    },
+    {
+      "code": "TR-UBL-0258",
+      "fingerprint": "91aa702b019f213a",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea/oa:Sender",
+      "test": "not(oa:LogicalID) or not(string-length(normalize-space(oa:LogicalID)) = 10 or string-length(normalize-space(oa:LogicalID)) = 11) or not($senderId) or oa:LogicalID = $senderId"
+    },
+    {
+      "code": "TR-UBL-0259",
+      "fingerprint": "205e41221a38bf2b",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea/oa:Signature",
+      "test": "count(ds:Signature) = 1"
+    },
+    {
+      "code": "TR-UBL-0260",
+      "fingerprint": "e6d0dacc657d525a",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature",
+      "test": "ds:SignedInfo/ds:Reference/ds:Transforms"
+    },
+    {
+      "code": "TR-UBL-0261",
+      "fingerprint": "61e26d74b4cfb55f",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature",
+      "test": "ds:KeyInfo"
+    },
+    {
+      "code": "TR-UBL-0262",
+      "fingerprint": "f58a7f2d7b97e906",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature",
+      "test": "not(ds:KeyInfo) or ds:KeyInfo/ds:X509Data"
+    },
+    {
+      "code": "TR-UBL-0263",
+      "fingerprint": "dfcc717ad83bf8e6",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature",
+      "test": "ds:Object"
+    },
+    {
+      "code": "TR-UBL-0264",
+      "fingerprint": "3db6456c68c6a94a",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature",
+      "test": "not(ds:Object) or ds:Object/xades:QualifyingProperties/xades:SignedProperties/xades:SignedSignatureProperties/xades:SigningTime"
+    },
+    {
+      "code": "TR-UBL-0265",
+      "fingerprint": "ad461802467689b1",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature",
+      "test": "not(ds:Object) or ds:Object/xades:QualifyingProperties/xades:SignedProperties/xades:SignedSignatureProperties/xades:SigningCertificate"
+    },
+    {
+      "code": "TR-UBL-0266",
+      "fingerprint": "ee4cae1ee4500e09",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:KeyInfo/ds:X509Data",
+      "test": "ds:X509Certificate"
+    },
+    {
+      "code": "TR-UBL-0267",
+      "fingerprint": "e2c5ff85024f8a78",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:KeyInfo/ds:X509Data/ds:X509SubjectName",
+      "test": "string-length(normalize-space(.)) != 0 "
+    },
+    {
+      "code": "TR-UBL-0268",
+      "fingerprint": "fd59cd6fa5bca57c",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:Object/xades:QualifyingProperties/xades:UnsignedProperties/xades:UnsignedSignatureProperties/xades:CounterSignature",
+      "test": "count(ds:Signature) = 1"
+    },
+    {
+      "code": "TR-UBL-0269",
+      "fingerprint": "fa8fa77201ce8a5b",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:Object/xades:QualifyingProperties/xades:UnsignedProperties/xades:UnsignedSignatureProperties/xades:CounterSignature/ds:Signature",
+      "test": "ds:SignedInfo/ds:Reference/ds:Transforms"
+    },
+    {
+      "code": "TR-UBL-0270",
+      "fingerprint": "ffeb3f4745296d72",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:Object/xades:QualifyingProperties/xades:UnsignedProperties/xades:UnsignedSignatureProperties/xades:CounterSignature/ds:Signature",
+      "test": "ds:KeyInfo"
+    },
+    {
+      "code": "TR-UBL-0271",
+      "fingerprint": "58ff2c2d14c3d3a4",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:Object/xades:QualifyingProperties/xades:UnsignedProperties/xades:UnsignedSignatureProperties/xades:CounterSignature/ds:Signature",
+      "test": "not(ds:KeyInfo) or ds:KeyInfo/ds:X509Data"
+    },
+    {
+      "code": "TR-UBL-0272",
+      "fingerprint": "fe55f344f357cc69",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:Object/xades:QualifyingProperties/xades:UnsignedProperties/xades:UnsignedSignatureProperties/xades:CounterSignature/ds:Signature",
+      "test": "ds:Object"
+    },
+    {
+      "code": "TR-UBL-0273",
+      "fingerprint": "8d9e5aa72c42ec9f",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:Object/xades:QualifyingProperties/xades:UnsignedProperties/xades:UnsignedSignatureProperties/xades:CounterSignature/ds:Signature",
+      "test": "not(ds:Object) or ds:Object/xades:QualifyingProperties/xades:SignedProperties/xades:SignedSignatureProperties/xades:SigningTime"
+    },
+    {
+      "code": "TR-UBL-0274",
+      "fingerprint": "9d048acf875e6e00",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:Object/xades:QualifyingProperties/xades:UnsignedProperties/xades:UnsignedSignatureProperties/xades:CounterSignature/ds:Signature",
+      "test": "not(ds:Object) or ds:Object/xades:QualifyingProperties/xades:SignedProperties/xades:SignedSignatureProperties/xades:SigningCertificate"
+    },
+    {
+      "code": "TR-UBL-0275",
+      "fingerprint": "a92fa2836cc395ff",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:Object/xades:QualifyingProperties/xades:UnsignedProperties/xades:UnsignedSignatureProperties/xades:CounterSignature/ds:Signature/ds:KeyInfo/ds:X509Data",
+      "test": "ds:X509Certificate"
+    },
+    {
+      "code": "TR-UBL-0276",
+      "fingerprint": "e18ea1a0f7ed0b17",
+      "context": "hr:ProcessUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:Object/xades:QualifyingProperties/xades:UnsignedProperties/xades:UnsignedSignatureProperties/xades:CounterSignature/ds:Signature/ds:KeyInfo/ds:X509Data/ds:X509SubjectName",
+      "test": "string-length(normalize-space(.)) != 0 "
+    },
+    {
+      "code": "TR-UBL-0277",
+      "fingerprint": "4d71b3bac05bdae2",
+      "context": "hr:ProcessUserAccount/hr:DataArea",
+      "test": "not($senderAlias = 'archive') or count(hr:UserAccount) = 1 "
+    },
+    {
+      "code": "TR-UBL-0278",
+      "fingerprint": "a7234ec348e8671b",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "count(hr:UserID) = 1"
+    },
+    {
+      "code": "TR-UBL-0279",
+      "fingerprint": "cbb29afbda2d66ef",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "count(hr:PersonName) = 1"
+    },
+    {
+      "code": "TR-UBL-0280",
+      "fingerprint": "d568ef46b82c914e",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'usergb') or not(contains(',1,2,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,','))) or count(hr:UserRole) = 1"
+    },
+    {
+      "code": "TR-UBL-0281",
+      "fingerprint": "7246e608b07d82e6",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'edespatch') or not(contains(',51,52,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')))  or count(hr:UserRole) = 1"
+    },
+    {
+      "code": "TR-UBL-0282",
+      "fingerprint": "da2891f13b7d221c",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'archive') or count(hr:UserRole) = 0"
+    },
+    {
+      "code": "TR-UBL-0283",
+      "fingerprint": "3c075881faade055",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'earchive') or count(hr:UserRole) = 0"
+    },
+    {
+      "code": "TR-UBL-0284",
+      "fingerprint": "55850368cb898c83",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'archive_earchive') or count(hr:UserRole) = 0"
+    },
+    {
+      "code": "TR-UBL-0285",
+      "fingerprint": "3f9a84ae4697cc18",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'eticket') or count(hr:UserRole) = 0"
+    },
+    {
+      "code": "TR-UBL-0286",
+      "fingerprint": "9cf44ac8e00bd9e8",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'usergb') or not(contains(',1,2,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,','))) or count(hr:AuthorizedWorkScope) = 1"
+    },
+    {
+      "code": "TR-UBL-0287",
+      "fingerprint": "f14037bb06320096",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'edespatch') or not(contains(',51,52,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,','))) or count(hr:AuthorizedWorkScope) = 1"
+    },
+    {
+      "code": "TR-UBL-0288",
+      "fingerprint": "46646ede16955ec8",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'archive') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0289",
+      "fingerprint": "b568fd39795c7f29",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'earchive') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0290",
+      "fingerprint": "c8df519c21c0bf25",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'archive_earchive') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0291",
+      "fingerprint": "38e174e781e79f16",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'eticket') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0292",
+      "fingerprint": "65550a31473ee48f",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'esevoucher') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0293",
+      "fingerprint": "0657d0a1598a1e99",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'epreceipt') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0294",
+      "fingerprint": "1c9ba2624310a4dd",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'erevenue') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0295",
+      "fingerprint": "a2b7da20ce2c3bde",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'epreceipt_archive') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0296",
+      "fingerprint": "14a2ff861de25bf0",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'esevoucher_archive') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0297",
+      "fingerprint": "62451742b403a702",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'ebreceipt') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0298",
+      "fingerprint": "b7a7d2e739ced883",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'eexchangecert') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0299",
+      "fingerprint": "bcedf97529d6bddb",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'echeck') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0300",
+      "fingerprint": "00ba4179d58b0765",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'erreceipt') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0301",
+      "fingerprint": "06965a48440e6cff",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "count(hr:AccountConfiguration) = 1"
+    },
+    {
+      "code": "TR-UBL-0302",
+      "fingerprint": "52710a7cc7956c39",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(hr:UserID) or (string-length(normalize-space(hr:UserID)) = 10 or string-length(normalize-space(hr:UserID)) = 11)"
+    },
+    {
+      "code": "TR-UBL-0303",
+      "fingerprint": "ae4fa04871dc9d76",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(hr:UserID) or not(string-length(normalize-space(hr:UserID)) = 10) or not(hr:PersonName) or string-length(normalize-space(hr:PersonName/hr:FormattedName)) > 0 "
+    },
+    {
+      "code": "TR-UBL-0304",
+      "fingerprint": "1b1673bd73b86ade",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(hr:UserID) or not(string-length(normalize-space(hr:UserID)) = 11) or not(hr:PersonName) or (string-length(normalize-space(hr:PersonName/oa:GivenName)) > 0 and string-length(normalize-space(hr:PersonName/hr:FamilyName)) > 0 )"
+    },
+    {
+      "code": "TR-UBL-0305",
+      "fingerprint": "104724e915f53b2a",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(count(hr:UserRole) = 1) or hr:UserRole/hr:RoleCode "
+    },
+    {
+      "code": "TR-UBL-0306",
+      "fingerprint": "f033d6fdc1d05058",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(count(hr:UserRole) = 1) or not(hr:UserRole/hr:RoleCode) or (normalize-space(hr:UserRole/hr:RoleCode) = 'GB' or normalize-space(hr:UserRole/hr:RoleCode) = 'PK')"
+    },
+    {
+      "code": "TR-UBL-0307",
+      "fingerprint": "0f04aaf058058792",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(count(hr:AuthorizedWorkScope) = 1) or string-length(normalize-space(hr:AuthorizedWorkScope/hr:WorkScopeCode)) > 0 "
+    },
+    {
+      "code": "TR-UBL-0308",
+      "fingerprint": "32309414cc2844b5",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(count(hr:AuthorizedWorkScope) = 1) or string-length(normalize-space(hr:AuthorizedWorkScope/hr:WorkScopeCode)) <= 250 "
+    },
+    {
+      "code": "TR-UBL-0309",
+      "fingerprint": "1dfb5f12c5c54fa0",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(count(hr:AuthorizedWorkScope) = 1) or not(contains($ReservedAliases, concat(',',normalize-space(hr:AuthorizedWorkScope/hr:WorkScopeCode),','))) "
+    },
+    {
+      "code": "TR-UBL-0310",
+      "fingerprint": "841c1295445eb447",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(count(hr:AuthorizedWorkScope) = 1) or matches(normalize-space(hr:AuthorizedWorkScope/hr:WorkScopeCode),'^urn:[A-Za-z0-9][A-Za-z0-9-]{0,31}:([A-Za-z0-9()+,-.:=@;$_!*]|%[0-9A-Fa-f]{2})+$')"
+    },
+    {
+      "code": "TR-UBL-0311",
+      "fingerprint": "ede83de142c3fb0d",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'usergb') or not(count(hr:AccountConfiguration) = 1) or contains(',1,2,3,4,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0312",
+      "fingerprint": "8777a93c11048899",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'archive') or not(count(hr:AccountConfiguration) = 1) or contains(',11,12,13,14,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0313",
+      "fingerprint": "418bb603d50f5c85",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'earchive') or not(count(hr:AccountConfiguration) = 1) or contains(',21,22,23,24,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0314",
+      "fingerprint": "c71fa190ee82132a",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'archive_earchive') or not(count(hr:AccountConfiguration) = 1) or contains(',31,32,33,34,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0315",
+      "fingerprint": "eb3401aa601e4bbe",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'eticket') or not(count(hr:AccountConfiguration) = 1) or contains(',41,42,43,44,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0316",
+      "fingerprint": "d736d429e1be35b2",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'edespatch') or not(count(hr:AccountConfiguration) = 1) or contains(',51,52,53,54,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0317",
+      "fingerprint": "c0be3e4304e58de9",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'archive_edespatch') or not(count(hr:AccountConfiguration) = 1) or contains(',61,62,63,64,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0318",
+      "fingerprint": "61dd96e4a37cd947",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'esevoucher') or not(count(hr:AccountConfiguration) = 1) or contains(',71,72,73,74,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0319",
+      "fingerprint": "cf1b31f7357385de",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'epreceipt') or not(count(hr:AccountConfiguration) = 1) or contains(',81,82,83,84,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0320",
+      "fingerprint": "1163a64fea4ff702",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'esevoucher_archive') or not(count(hr:AccountConfiguration) = 1) or contains(',91,92,93,94,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0321",
+      "fingerprint": "16282944a2599f9b",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'epreceipt_archive') or not(count(hr:AccountConfiguration) = 1) or contains(',101,102,103,104,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0322",
+      "fingerprint": "fc7cdcf4c970165b",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'erevenue') or not(count(hr:AccountConfiguration) = 1) or contains(',111,112,121,122,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0323",
+      "fingerprint": "69acce8bc5d11888",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'ebreceipt') or not(count(hr:AccountConfiguration) = 1) or contains(',131,132,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0324",
+      "fingerprint": "d4dacc7e11d4949e",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'eexchangecert') or not(count(hr:AccountConfiguration) = 1) or contains(',141,142,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0325",
+      "fingerprint": "fda33808da1fcf7b",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'echeck') or not(count(hr:AccountConfiguration) = 1) or contains(',151,152,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0326",
+      "fingerprint": "cd048b8d42522d34",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'erreceipt') or not(count(hr:AccountConfiguration) = 1) or contains(',171,172,173,174,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,','))"
+    },
+    {
+      "code": "TR-UBL-0327",
+      "fingerprint": "e75c24f6aad8a152",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'einsurancecomm') or not(count(hr:AccountConfiguration) = 1) or contains(',161,162,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0328",
+      "fingerprint": "b3b4a05ae3afeec1",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(hr:UserID) or not(following-sibling::hr:UserAccount) or  normalize-space(hr:UserID) = following-sibling::node()/normalize-space(hr:UserID)"
+    },
+    {
+      "code": "TR-UBL-0329",
+      "fingerprint": "e63a43afc41a1bee",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(hr:PersonName) or not(hr:PersonName/hr:FormattedName) or not(following-sibling::hr:UserAccount) or  hr:PersonName/normalize-space(hr:FormattedName) = following::node()/hr:PersonName/normalize-space(hr:FormattedName)"
+    },
+    {
+      "code": "TR-UBL-0330",
+      "fingerprint": "234fe0c1a05c747a",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(hr:PersonName) or not(hr:PersonName/oa:GivenName)     or not(following-sibling::hr:UserAccount) or  hr:PersonName/normalize-space(oa:GivenName)     = following::node()/hr:PersonName/normalize-space(oa:GivenName)"
+    },
+    {
+      "code": "TR-UBL-0331",
+      "fingerprint": "b0cdc6eb0ca1714a",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(hr:PersonName) or not(hr:PersonName/hr:MiddleName)    or not(following-sibling::hr:UserAccount) or  hr:PersonName/normalize-space(hr:MiddleName)    = following::node()/hr:PersonName/normalize-space(hr:MiddleName)"
+    },
+    {
+      "code": "TR-UBL-0332",
+      "fingerprint": "cbeb59d35bca1c69",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(hr:PersonName) or not(hr:PersonName/hr:FamilyName)    or not(following-sibling::hr:UserAccount) or  hr:PersonName/normalize-space(hr:FamilyName)    = following::node()/hr:PersonName/normalize-space(hr:FamilyName)"
+    },
+    {
+      "code": "TR-UBL-0333",
+      "fingerprint": "a7bb0ec7c8c4fb0d",
+      "context": "hr:ProcessUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(hr:AccountConfiguration) or not(hr:AccountConfiguration/hr:UserOptionCode) or not(following-sibling::hr:UserAccount) or  hr:AccountConfiguration/normalize-space(hr:UserOptionCode) = following::node()/hr:AccountConfiguration/normalize-space(hr:UserOptionCode)"
+    },
+    {
+      "code": "TR-UBL-0334",
+      "fingerprint": "9e538b7893335b83",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea",
+      "test": "count(oa:Sender) = 1 "
+    },
+    {
+      "code": "TR-UBL-0335",
+      "fingerprint": "c63600b5e981322e",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea",
+      "test": "count(oa:Signature) = 1 "
+    },
+    {
+      "code": "TR-UBL-0336",
+      "fingerprint": "684efc82d9ab6fd3",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea/oa:Sender",
+      "test": "oa:LogicalID"
+    },
+    {
+      "code": "TR-UBL-0337",
+      "fingerprint": "564089f99b0e9323",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea/oa:Sender",
+      "test": "not(oa:LogicalID) or (string-length(normalize-space(oa:LogicalID)) = 10 or string-length(normalize-space(oa:LogicalID)) = 11)"
+    },
+    {
+      "code": "TR-UBL-0338",
+      "fingerprint": "419f09bb4e79f299",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea/oa:Sender",
+      "test": "not(oa:LogicalID) or not(string-length(normalize-space(oa:LogicalID)) = 10 or string-length(normalize-space(oa:LogicalID)) = 11) or not($senderId) or oa:LogicalID = $senderId"
+    },
+    {
+      "code": "TR-UBL-0339",
+      "fingerprint": "025e64bcdf1b2a78",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea/oa:Signature",
+      "test": "count(ds:Signature) = 1"
+    },
+    {
+      "code": "TR-UBL-0340",
+      "fingerprint": "0325b3204ef78567",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature",
+      "test": "ds:SignedInfo/ds:Reference/ds:Transforms"
+    },
+    {
+      "code": "TR-UBL-0341",
+      "fingerprint": "4738ce4521d42304",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature",
+      "test": "ds:KeyInfo"
+    },
+    {
+      "code": "TR-UBL-0342",
+      "fingerprint": "946c41a6c7ff39e3",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature",
+      "test": "not(ds:KeyInfo) or ds:KeyInfo/ds:X509Data"
+    },
+    {
+      "code": "TR-UBL-0343",
+      "fingerprint": "876eee8b035e4437",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature",
+      "test": "ds:Object"
+    },
+    {
+      "code": "TR-UBL-0344",
+      "fingerprint": "195f058d0eddfab4",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature",
+      "test": "not(ds:Object) or ds:Object/xades:QualifyingProperties/xades:SignedProperties/xades:SignedSignatureProperties/xades:SigningTime"
+    },
+    {
+      "code": "TR-UBL-0345",
+      "fingerprint": "9ce82195c97bd63b",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature",
+      "test": "not(ds:Object) or ds:Object/xades:QualifyingProperties/xades:SignedProperties/xades:SignedSignatureProperties/xades:SigningCertificate"
+    },
+    {
+      "code": "TR-UBL-0346",
+      "fingerprint": "6c13ec7342cf7e44",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:KeyInfo/ds:X509Data",
+      "test": "ds:X509Certificate"
+    },
+    {
+      "code": "TR-UBL-0347",
+      "fingerprint": "593b21716276acd2",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:KeyInfo/ds:X509Data/ds:X509SubjectName",
+      "test": "string-length(normalize-space(.)) != 0 "
+    },
+    {
+      "code": "TR-UBL-0348",
+      "fingerprint": "34bce5b87d45736e",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:Object/xades:QualifyingProperties/xades:UnsignedProperties/xades:UnsignedSignatureProperties/xades:CounterSignature",
+      "test": "count(ds:Signature) = 1"
+    },
+    {
+      "code": "TR-UBL-0349",
+      "fingerprint": "7afa4a32bd6fbf10",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:Object/xades:QualifyingProperties/xades:UnsignedProperties/xades:UnsignedSignatureProperties/xades:CounterSignature/ds:Signature",
+      "test": "ds:SignedInfo/ds:Reference/ds:Transforms"
+    },
+    {
+      "code": "TR-UBL-0350",
+      "fingerprint": "fae02211af8d9131",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:Object/xades:QualifyingProperties/xades:UnsignedProperties/xades:UnsignedSignatureProperties/xades:CounterSignature/ds:Signature",
+      "test": "ds:KeyInfo"
+    },
+    {
+      "code": "TR-UBL-0351",
+      "fingerprint": "879ce458217aa045",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:Object/xades:QualifyingProperties/xades:UnsignedProperties/xades:UnsignedSignatureProperties/xades:CounterSignature/ds:Signature",
+      "test": "not(ds:KeyInfo) or ds:KeyInfo/ds:X509Data"
+    },
+    {
+      "code": "TR-UBL-0352",
+      "fingerprint": "059338fd1d54a36a",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:Object/xades:QualifyingProperties/xades:UnsignedProperties/xades:UnsignedSignatureProperties/xades:CounterSignature/ds:Signature",
+      "test": "ds:Object"
+    },
+    {
+      "code": "TR-UBL-0353",
+      "fingerprint": "3f59120dd7e25559",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:Object/xades:QualifyingProperties/xades:UnsignedProperties/xades:UnsignedSignatureProperties/xades:CounterSignature/ds:Signature",
+      "test": "not(ds:Object) or ds:Object/xades:QualifyingProperties/xades:SignedProperties/xades:SignedSignatureProperties/xades:SigningTime"
+    },
+    {
+      "code": "TR-UBL-0354",
+      "fingerprint": "6ecfdc6a36709eaa",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:Object/xades:QualifyingProperties/xades:UnsignedProperties/xades:UnsignedSignatureProperties/xades:CounterSignature/ds:Signature",
+      "test": "not(ds:Object) or ds:Object/xades:QualifyingProperties/xades:SignedProperties/xades:SignedSignatureProperties/xades:SigningCertificate"
+    },
+    {
+      "code": "TR-UBL-0355",
+      "fingerprint": "2ccf4f4118d7e0a5",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:Object/xades:QualifyingProperties/xades:UnsignedProperties/xades:UnsignedSignatureProperties/xades:CounterSignature/ds:Signature/ds:KeyInfo/ds:X509Data",
+      "test": "ds:X509Certificate"
+    },
+    {
+      "code": "TR-UBL-0356",
+      "fingerprint": "718dfe6465d5a259",
+      "context": "hr:CancelUserAccount/oa:ApplicationArea/oa:Signature/ds:Signature/ds:Object/xades:QualifyingProperties/xades:UnsignedProperties/xades:UnsignedSignatureProperties/xades:CounterSignature/ds:Signature/ds:KeyInfo/ds:X509Data/ds:X509SubjectName",
+      "test": "string-length(normalize-space(.)) != 0 "
+    },
+    {
+      "code": "TR-UBL-0357",
+      "fingerprint": "6b9e5324c44f031d",
+      "context": "hr:CancelUserAccount/hr:DataArea",
+      "test": "not($senderAlias = 'archive') or count(hr:UserAccount) = 1 "
+    },
+    {
+      "code": "TR-UBL-0358",
+      "fingerprint": "7a1ee8b4b142eef8",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "count(hr:UserID) = 1"
+    },
+    {
+      "code": "TR-UBL-0359",
+      "fingerprint": "da6f5d6bc3475cbc",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "count(hr:PersonName) = 1"
+    },
+    {
+      "code": "TR-UBL-0360",
+      "fingerprint": "53e0ab40aca22235",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'usergb') or not(contains(',1,2,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,','))) or count(hr:UserRole) = 1"
+    },
+    {
+      "code": "TR-UBL-0361",
+      "fingerprint": "1f06b9ae92e064cc",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'edespatch') or not(contains(',51,52,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')))  or count(hr:UserRole) = 1"
+    },
+    {
+      "code": "TR-UBL-0362",
+      "fingerprint": "04143b82a696903d",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'archive') or count(hr:UserRole) = 0"
+    },
+    {
+      "code": "TR-UBL-0363",
+      "fingerprint": "f5e96026c4d4d3f8",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'earchive') or count(hr:UserRole) = 0"
+    },
+    {
+      "code": "TR-UBL-0364",
+      "fingerprint": "6e5331b4d9181946",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'archive_earchive') or count(hr:UserRole) = 0"
+    },
+    {
+      "code": "TR-UBL-0365",
+      "fingerprint": "1000f5d1e5ef877c",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'eticket') or count(hr:UserRole) = 0"
+    },
+    {
+      "code": "TR-UBL-0366",
+      "fingerprint": "362f7a2ed202eeef",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'usergb') or not(contains(',1,2,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,','))) or count(hr:AuthorizedWorkScope) = 1"
+    },
+    {
+      "code": "TR-UBL-0367",
+      "fingerprint": "c55b062bb1b61fbb",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'edespatch') or not(contains(',51,52,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,','))) or count(hr:AuthorizedWorkScope) = 1"
+    },
+    {
+      "code": "TR-UBL-0368",
+      "fingerprint": "a7f91710d6572158",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'archive') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0369",
+      "fingerprint": "b5c012eb4bd1a936",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'earchive') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0370",
+      "fingerprint": "e4d05a44b18aa04c",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'archive_earchive') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0371",
+      "fingerprint": "86cf5f1ba3d0c42d",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'eticket') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0372",
+      "fingerprint": "21f70261105ef421",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'esevoucher') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0373",
+      "fingerprint": "b3f39ccfb50ac541",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'epreceipt') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0374",
+      "fingerprint": "422652d9115eda24",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'erevenue') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0375",
+      "fingerprint": "5ba7b636b1ac5738",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'epreceipt_archive') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0376",
+      "fingerprint": "958b888f2bbc6b6a",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'esevoucher_archive') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0377",
+      "fingerprint": "44ac8c463c6fab22",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'ebreceipt') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0378",
+      "fingerprint": "4b359118b8674d1e",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'eexchangecert') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0379",
+      "fingerprint": "c05c2f55e6ab083b",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'echeck') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0380",
+      "fingerprint": "8ee75334c9c7be2c",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'erreceipt') or count(hr:AuthorizedWorkScope) = 0"
+    },
+    {
+      "code": "TR-UBL-0381",
+      "fingerprint": "53b8808a93666773",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "count(hr:AccountConfiguration) = 1"
+    },
+    {
+      "code": "TR-UBL-0382",
+      "fingerprint": "a0d157850bd77a07",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(hr:UserID) or (string-length(normalize-space(hr:UserID)) = 10 or string-length(normalize-space(hr:UserID)) = 11)"
+    },
+    {
+      "code": "TR-UBL-0383",
+      "fingerprint": "1b02a47e5c5ac16d",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(hr:UserID) or not(string-length(normalize-space(hr:UserID)) = 10) or not(hr:PersonName) or string-length(normalize-space(hr:PersonName/hr:FormattedName)) > 0 "
+    },
+    {
+      "code": "TR-UBL-0384",
+      "fingerprint": "17a9d4efa158d7cc",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(hr:UserID) or not(string-length(normalize-space(hr:UserID)) = 11) or not(hr:PersonName) or (string-length(normalize-space(hr:PersonName/oa:GivenName)) > 0 and string-length(normalize-space(hr:PersonName/hr:FamilyName)) > 0 )"
+    },
+    {
+      "code": "TR-UBL-0385",
+      "fingerprint": "c291063cbf03bef1",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(count(hr:UserRole) = 1) or hr:UserRole/hr:RoleCode "
+    },
+    {
+      "code": "TR-UBL-0386",
+      "fingerprint": "f82abcf96920528e",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(count(hr:UserRole) = 1) or not(hr:UserRole/hr:RoleCode) or (normalize-space(hr:UserRole/hr:RoleCode) = 'GB' or normalize-space(hr:UserRole/hr:RoleCode) = 'PK')"
+    },
+    {
+      "code": "TR-UBL-0387",
+      "fingerprint": "93840c41748fbee0",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(count(hr:AuthorizedWorkScope) = 1) or string-length(normalize-space(hr:AuthorizedWorkScope/hr:WorkScopeCode)) > 0 "
+    },
+    {
+      "code": "TR-UBL-0388",
+      "fingerprint": "4743b96586c1eb60",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(count(hr:AuthorizedWorkScope) = 1) or string-length(normalize-space(hr:AuthorizedWorkScope/hr:WorkScopeCode)) <= 250 "
+    },
+    {
+      "code": "TR-UBL-0389",
+      "fingerprint": "6e3af46fac697961",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(count(hr:AuthorizedWorkScope) = 1) or not(contains($ReservedAliases, concat(',',normalize-space(hr:AuthorizedWorkScope/hr:WorkScopeCode),','))) "
+    },
+    {
+      "code": "TR-UBL-0390",
+      "fingerprint": "21872d327da6c6f5",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(count(hr:AuthorizedWorkScope) = 1) or matches(normalize-space(hr:AuthorizedWorkScope/hr:WorkScopeCode),'^urn:[A-Za-z0-9][A-Za-z0-9-]{0,31}:([A-Za-z0-9()+,-.:=@;$_!*]|%[0-9A-Fa-f]{2})+$')"
+    },
+    {
+      "code": "TR-UBL-0391",
+      "fingerprint": "5d68bac3ed3bfe74",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'usergb') or not(count(hr:AccountConfiguration) = 1) or contains(',1,2,3,4,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0392",
+      "fingerprint": "504488f191873a42",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'archive') or not(count(hr:AccountConfiguration) = 1) or contains(',11,12,13,14,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0393",
+      "fingerprint": "99ba5a8b7d64d949",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'earchive') or not(count(hr:AccountConfiguration) = 1) or contains(',21,22,23,24,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0394",
+      "fingerprint": "1a5192fa0cdae873",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'archive_earchive') or not(count(hr:AccountConfiguration) = 1) or contains(',31,32,33,34,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0395",
+      "fingerprint": "76fbedaf22dff20e",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'eticket') or not(count(hr:AccountConfiguration) = 1) or contains(',41,42,43,44,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0396",
+      "fingerprint": "d29d1f5dbea65319",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'edespatch') or not(count(hr:AccountConfiguration) = 1) or contains(',51,52,53,54,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0397",
+      "fingerprint": "52aa0d375b8e755d",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'archive_edespatch') or not(count(hr:AccountConfiguration) = 1) or contains(',61,62,63,64,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0398",
+      "fingerprint": "c5f6a51f95482ae2",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'esevoucher') or not(count(hr:AccountConfiguration) = 1) or contains(',71,72,73,74,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0399",
+      "fingerprint": "64a73b53e3ba3d10",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'epreceipt') or not(count(hr:AccountConfiguration) = 1) or contains(',81,82,83,84,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0400",
+      "fingerprint": "d6f5f4dd11456928",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'esevoucher_archive') or not(count(hr:AccountConfiguration) = 1) or contains(',91,92,93,94,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0401",
+      "fingerprint": "68ef24f2fee13357",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'epreceipt_archive') or not(count(hr:AccountConfiguration) = 1) or contains(',101,102,103,104,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0402",
+      "fingerprint": "3c959773f1468dbb",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'erevenue') or not(count(hr:AccountConfiguration) = 1) or contains(',111,112,121,122,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0403",
+      "fingerprint": "f2955fff22ca2dda",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'ebreceipt') or not(count(hr:AccountConfiguration) = 1) or contains(',131,132,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0404",
+      "fingerprint": "4c1c3b2de56d722f",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'eexchangecert') or not(count(hr:AccountConfiguration) = 1) or contains(',141,142,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0405",
+      "fingerprint": "bf8b439ecb411462",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'echeck') or not(count(hr:AccountConfiguration) = 1) or contains(',151,152,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0406",
+      "fingerprint": "1301f35006b090c8",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'erreceipt') or not(count(hr:AccountConfiguration) = 1) or contains(',171,172,173,174,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,','))"
+    },
+    {
+      "code": "TR-UBL-0407",
+      "fingerprint": "ee59d70674527e8b",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not($senderAlias = 'einsurancecomm') or not(count(hr:AccountConfiguration) = 1) or contains(',161,162,', concat(',',hr:AccountConfiguration/hr:UserOptionCode,',')) "
+    },
+    {
+      "code": "TR-UBL-0408",
+      "fingerprint": "d26a8edd9a344306",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(hr:UserID) or not(following-sibling::hr:UserAccount) or  normalize-space(hr:UserID) = following-sibling::node()/normalize-space(hr:UserID)"
+    },
+    {
+      "code": "TR-UBL-0409",
+      "fingerprint": "41cb06172a52b38c",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(hr:PersonName) or not(hr:PersonName/hr:FormattedName) or not(following-sibling::hr:UserAccount) or  hr:PersonName/normalize-space(hr:FormattedName) = following::node()/hr:PersonName/normalize-space(hr:FormattedName)"
+    },
+    {
+      "code": "TR-UBL-0410",
+      "fingerprint": "3be9c92e9d62812d",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(hr:PersonName) or not(hr:PersonName/oa:GivenName)     or not(following-sibling::hr:UserAccount) or  hr:PersonName/normalize-space(oa:GivenName)     = following::node()/hr:PersonName/normalize-space(oa:GivenName)"
+    },
+    {
+      "code": "TR-UBL-0411",
+      "fingerprint": "b229eca955675f4b",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(hr:PersonName) or not(hr:PersonName/hr:MiddleName)    or not(following-sibling::hr:UserAccount) or  hr:PersonName/normalize-space(hr:MiddleName)    = following::node()/hr:PersonName/normalize-space(hr:MiddleName)"
+    },
+    {
+      "code": "TR-UBL-0412",
+      "fingerprint": "fe802c671ef861c9",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(hr:PersonName) or not(hr:PersonName/hr:FamilyName)    or not(following-sibling::hr:UserAccount) or  hr:PersonName/normalize-space(hr:FamilyName)    = following::node()/hr:PersonName/normalize-space(hr:FamilyName)"
+    },
+    {
+      "code": "TR-UBL-0413",
+      "fingerprint": "e466e072a8914a1b",
+      "context": "hr:CancelUserAccount/hr:DataArea/hr:UserAccount",
+      "test": "not(hr:AccountConfiguration) or not(hr:AccountConfiguration/hr:UserOptionCode) or not(following-sibling::hr:UserAccount) or  hr:AccountConfiguration/normalize-space(hr:UserOptionCode) = following::node()/hr:AccountConfiguration/normalize-space(hr:UserOptionCode)"
+    },
+    {
+      "code": "TR-UBL-0414",
+      "fingerprint": "95015158d637c681",
+      "context": "desp:DespatchAdvice",
+      "test": "contains($DespatchAdviceTypeCodeList, concat(',',cbc:DespatchAdviceTypeCode,','))"
+    },
+    {
+      "code": "TR-UBL-0415",
+      "fingerprint": "814cb2a893a20f07",
+      "context": "desp:DespatchAdvice",
+      "test": "not(cbc:DespatchAdviceTypeCode = 'MATBUDAN') or (count(cac:AdditionalDocumentReference[string-length(normalize-space(string(cbc:ID))) > 0  and string-length(normalize-space(string(cbc:IssueDate))) > 0 ]) > 0)"
+    },
+    {
+      "code": "TR-UBL-0416",
+      "fingerprint": "15e9f222191b10aa",
+      "context": "desp:DespatchAdvice",
+      "test": "matches(cbc:ID,'^[A-Z0-9]{3}20[0-9]{2}[0-9]{9}$')"
+    },
+    {
+      "code": "TR-UBL-0417",
+      "fingerprint": "2aee82706eda4afd",
+      "context": "desp:DespatchAdvice",
+      "test": "cbc:CustomizationID = 'TR1.2' or cbc:CustomizationID = 'TR1.2.1'"
+    },
+    {
+      "code": "TR-UBL-0418",
+      "fingerprint": "646a7c968b401e91",
+      "context": "desp:DespatchAdvice",
+      "test": "not($type = 'efatura' or $type = 'goruntuleme' or $type = '' or not($type)) or contains($ProfileIDTypeDespatchAdvice, concat(',',cbc:ProfileID,','))"
+    },
+    {
+      "code": "TR-UBL-0419",
+      "fingerprint": "8b2d666680b63766",
+      "context": "desp:DespatchAdvice",
+      "test": "string-length(normalize-space(string(cac:Shipment/cac:Delivery/cac:Despatch/cbc:ActualDespatchDate))) != 0"
+    },
+    {
+      "code": "TR-UBL-0420",
+      "fingerprint": "b7a029a3ad7f75f1",
+      "context": "desp:DespatchAdvice",
+      "test": "matches(cac:Shipment/cac:Delivery/cac:Despatch/cbc:ActualDespatchDate,'^\\d{4}\\-(0?[1-9]|1[012])\\-(0?[1-9]|[12][0-9]|3[01])$')"
+    },
+    {
+      "code": "TR-UBL-0421",
+      "fingerprint": "e9975501d22fc232",
+      "context": "desp:DespatchAdvice",
+      "test": "string-length(normalize-space(string(cac:Shipment/cac:Delivery/cac:Despatch/cbc:ActualDespatchTime))) != 0"
+    },
+    {
+      "code": "TR-UBL-0422",
+      "fingerprint": "64be30244b6eb1e6",
+      "context": "desp:DespatchAdvice",
+      "test": "string-length(normalize-space(string(cac:Shipment/cac:Delivery/cac:DeliveryAddress/cbc:CitySubdivisionName))) != 0"
+    },
+    {
+      "code": "TR-UBL-0423",
+      "fingerprint": "580b4fbd37b2c797",
+      "context": "desp:DespatchAdvice",
+      "test": "string-length(normalize-space(string(cac:Shipment/cac:Delivery/cac:DeliveryAddress/cbc:CityName))) != 0"
+    },
+    {
+      "code": "TR-UBL-0424",
+      "fingerprint": "bc15432b50749ce5",
+      "context": "desp:DespatchAdvice",
+      "test": "string-length(normalize-space(string(cac:Shipment/cac:Delivery/cac:DeliveryAddress/cac:Country/cbc:Name))) != 0"
+    },
+    {
+      "code": "TR-UBL-0425",
+      "fingerprint": "6293c4c417cf42a7",
+      "context": "desp:DespatchAdvice",
+      "test": "matches(cac:Shipment/cac:Delivery/cac:DeliveryAddress/cbc:PostalZone,'^((0[1-9])|([1-7][0-9])|(8[0-1]))[0-9]{3}$')"
+    },
+    {
+      "code": "TR-UBL-0426",
+      "fingerprint": "d045dfc55f7c28cd",
+      "context": "desp:DespatchAdvice",
+      "test": "not(count(cac:Shipment/cac:ShipmentStage/cac:DriverPerson) = 0 and count(cac:Shipment/cac:Delivery/cac:CarrierParty) = 0)"
+    },
+    {
+      "code": "TR-UBL-0427",
+      "fingerprint": "59e495ee2089fe13",
+      "context": "desp:DespatchAdvice",
+      "test": "not(cac:Shipment/cac:ShipmentStage/cac:DriverPerson) or string-length(normalize-space(string(cac:Shipment/cac:ShipmentStage/cac:DriverPerson/cbc:FirstName))) != 0"
+    },
+    {
+      "code": "TR-UBL-0428",
+      "fingerprint": "f5298985cecc11f4",
+      "context": "desp:DespatchAdvice",
+      "test": "not(cac:Shipment/cac:ShipmentStage/cac:DriverPerson) or string-length(normalize-space(string(cac:Shipment/cac:ShipmentStage/cac:DriverPerson/cbc:FamilyName))) != 0"
+    },
+    {
+      "code": "TR-UBL-0429",
+      "fingerprint": "7ad8751c92fc2613",
+      "context": "desp:DespatchAdvice",
+      "test": "not(cac:Shipment/cac:ShipmentStage/cac:DriverPerson) or string-length(normalize-space(string(cac:Shipment/cac:ShipmentStage/cac:DriverPerson/cbc:NationalityID))) != 0"
+    },
+    {
+      "code": "TR-UBL-0430",
+      "fingerprint": "b4dfec246def1ce4",
+      "context": "desp:DespatchAdvice",
+      "test": "not(cbc:ProfileID='HKSIRSALIYE') or (count(cac:DespatchLine/cac:Item/cac:AdditionalItemIdentification/cbc:ID[@schemeID='KUNYENO' and string-length(normalize-space(string(text()))) = 19 ]) = count(cac:DespatchLine))"
+    },
+    {
+      "code": "TR-UBL-0431",
+      "fingerprint": "660302cfe3fc8ac5",
+      "context": "desp:DespatchAdvice/cbc:UUID",
+      "test": "matches(.,'^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$')"
+    },
+    {
+      "code": "TR-UBL-0432",
+      "fingerprint": "140bf685889360d8",
+      "context": "desp:DespatchAdvice/cac:DespatchLine",
+      "test": "string-length(normalize-space(string(cbc:DeliveredQuantity))) != 0"
+    },
+    {
+      "code": "TR-UBL-0433",
+      "fingerprint": "b4c1dd9af34abcb3",
+      "context": "desp:DespatchAdvice/cac:DespatchLine",
+      "test": "string-length(normalize-space(string(cbc:DeliveredQuantity/@unitCode))) != 0"
+    },
+    {
+      "code": "TR-UBL-0434",
+      "fingerprint": "afe7ff863fca37db",
+      "context": "desp:DespatchAdvice/cac:DespatchLine",
+      "test": "string-length(normalize-space(string(cac:Item/cbc:Name))) != 0"
+    },
+    {
+      "code": "TR-UBL-0435",
+      "fingerprint": "79694bb59e956697",
+      "context": "desp:DespatchAdvice/cac:DespatchLine",
+      "test": "string-length(normalize-space(string(cbc:ID))) != 0 and string(number(cbc:ID)) != 'NaN'"
+    },
+    {
+      "code": "TR-UBL-0436",
+      "fingerprint": "9af8bb74247b2b88",
+      "context": "desp:DespatchAdvice/cac:DespatchLine",
+      "test": "not(../cbc:ProfileID = 'IDISIRSALIYE') or count(cac:Item/cac:AdditionalItemIdentification/cbc:ID[@schemeID='ETIKETNO' and string-length(.) = 9 and translate(substring(., 1, 2), 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz', '') = '' and translate(substring(., 3), '0123456789', '') = '']) > 0"
+    },
+    {
+      "code": "TR-UBL-0437",
+      "fingerprint": "6939e3cddec6b627",
+      "context": "desp:DespatchAdvice/cac:DespatchSupplierParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='VKN') or string-length(cbc:ID)=10"
+    },
+    {
+      "code": "TR-UBL-0438",
+      "fingerprint": "2b38cc18c5dd348d",
+      "context": "desp:DespatchAdvice/cac:DespatchSupplierParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='TCKN') or string-length(cbc:ID)=11"
+    },
+    {
+      "code": "TR-UBL-0439",
+      "fingerprint": "17f01d5737e2c650",
+      "context": "desp:DespatchAdvice/cac:DespatchSupplierParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='VKN') or not(string-length(cbc:ID)=10) or not($senderId) or $senderId = cbc:ID"
+    },
+    {
+      "code": "TR-UBL-0440",
+      "fingerprint": "5f3e9aa802ee218f",
+      "context": "desp:DespatchAdvice/cac:DespatchSupplierParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='TCKN') or not(string-length(cbc:ID)=11) or not($senderId) or $senderId = cbc:ID"
+    },
+    {
+      "code": "TR-UBL-0441",
+      "fingerprint": "ff7de9d794ab0969",
+      "context": "desp:DespatchAdvice/cac:DeliveryCustomerParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='VKN') or string-length(cbc:ID)=10"
+    },
+    {
+      "code": "TR-UBL-0442",
+      "fingerprint": "f34436183c4f7895",
+      "context": "desp:DespatchAdvice/cac:DeliveryCustomerParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='TCKN') or string-length(cbc:ID)=11"
+    },
+    {
+      "code": "TR-UBL-0443",
+      "fingerprint": "8bff5fcdb4bbad7c",
+      "context": "desp:DespatchAdvice/cac:DeliveryCustomerParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='VKN') or $receiverId='3900892152' or not(string-length(cbc:ID)=10) or not($receiverId) or $receiverId = cbc:ID"
+    },
+    {
+      "code": "TR-UBL-0444",
+      "fingerprint": "9b21b53ea11d0054",
+      "context": "desp:DespatchAdvice/cac:DeliveryCustomerParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='TCKN') or $receiverId='3900892152' or not(string-length(cbc:ID)=11) or not($receiverId) or $receiverId = cbc:ID"
+    },
+    {
+      "code": "TR-UBL-0445",
+      "fingerprint": "39c5e2b448578912",
+      "context": "desp:DespatchAdvice/cac:BuyerCustomerParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='VKN') or string-length(cbc:ID)=10"
+    },
+    {
+      "code": "TR-UBL-0446",
+      "fingerprint": "dcfeea1f0351da7a",
+      "context": "desp:DespatchAdvice/cac:BuyerCustomerParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='TCKN') or string-length(cbc:ID)=11"
+    },
+    {
+      "code": "TR-UBL-0447",
+      "fingerprint": "076c5c04badce666",
+      "context": "desp:DespatchAdvice/cac:Shipment/cac:Delivery/cac:CarrierParty/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='VKN') or string-length(cbc:ID)=10"
+    },
+    {
+      "code": "TR-UBL-0448",
+      "fingerprint": "b41c3568255020bf",
+      "context": "desp:DespatchAdvice/cac:Shipment/cac:Delivery/cac:CarrierParty/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='TCKN') or string-length(cbc:ID)=11"
+    },
+    {
+      "code": "TR-UBL-0449",
+      "fingerprint": "6c907fe4d2c55ddb",
+      "context": "desp:DespatchAdvice/cac:Shipment/cac:Delivery/cac:CarrierParty/cac:PartyIdentification/cbc:ID",
+      "test": "contains($PartyIdentificationIDType, concat(',',@schemeID,','))"
+    },
+    {
+      "code": "TR-UBL-0450",
+      "fingerprint": "df519938d9d62bb2",
+      "context": "desp:DespatchAdvice/cac:Shipment/cac:ShipmentStage/cac:TransportMeans/cac:RoadTransport/cbc:LicensePlateID",
+      "test": "contains($LicensePlateIDSchemeIDType, concat(',',@schemeID,','))"
+    },
+    {
+      "code": "TR-UBL-0451",
+      "fingerprint": "73fed541f590086d",
+      "context": "desp:DespatchAdvice/cac:Shipment/cac:ShipmentStage/cac:TransportMeans/cac:RoadTransport/cbc:LicensePlateID",
+      "test": "not(@schemeID = 'PLAKA' or @schemeID = 'DORSE' or @schemeID = 'DORSEPLAKA') or (normalize-space(.) != '' and matches(normalize-space(.), '^(0[1-9]|[1-7][0-9]|8[01])[A-Z]+[0-9]+$'))"
+    },
+    {
+      "code": "TR-UBL-0452",
+      "fingerprint": "55d33b5b0400ff00",
+      "context": "desp:DespatchAdvice/cac:Shipment/cac:ShipmentStage/cac:TransportMeans/cac:RoadTransport/cbc:LicensePlateID",
+      "test": "not(@schemeID = 'YABANCIPLAKA' or @schemeID = 'YABANCIDORSE' or @schemeID = 'YABANCIDORSEPLAKA') or (normalize-space(.) != '' and matches(normalize-space(.), '^[A-Z0-9_-]+$'))"
+    },
+    {
+      "code": "TR-UBL-0453",
+      "fingerprint": "95488af4a55a055d",
+      "context": "desp:DespatchAdvice/cac:DespatchSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID",
+      "test": "contains($PartyIdentificationIDType, concat(',',@schemeID,','))"
+    },
+    {
+      "code": "TR-UBL-0454",
+      "fingerprint": "85c734696259d158",
+      "context": "desp:DespatchAdvice/cac:DespatchSupplierParty/cac:Party",
+      "test": "count(cac:PartyIdentification/cbc:ID[@schemeID='TCKN'])=1 or count(cac:PartyIdentification/cbc:ID[@schemeID='VKN'])=1"
+    },
+    {
+      "code": "TR-UBL-0455",
+      "fingerprint": "585c83d8b7a1b724",
+      "context": "desp:DespatchAdvice/cac:DespatchSupplierParty/cac:Party",
+      "test": "not(count(cac:PartyIdentification/cbc:ID[@schemeID='TCKN'])=1 and count(cac:PartyIdentification/cbc:ID[@schemeID='VKN'])=1)"
+    },
+    {
+      "code": "TR-UBL-0456",
+      "fingerprint": "7a23c5553c00082b",
+      "context": "desp:DespatchAdvice/cac:DespatchSupplierParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='VKN') or cac:PartyName"
+    },
+    {
+      "code": "TR-UBL-0457",
+      "fingerprint": "ee51af32203c7d57",
+      "context": "desp:DespatchAdvice/cac:DespatchSupplierParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='VKN') or not(cac:PartyName) or string-length(normalize-space(string(cac:PartyName/cbc:Name))) != 0"
+    },
+    {
+      "code": "TR-UBL-0458",
+      "fingerprint": "22ccdf961a963e4d",
+      "context": "desp:DespatchAdvice/cac:DespatchSupplierParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='TCKN') or cac:Person"
+    },
+    {
+      "code": "TR-UBL-0459",
+      "fingerprint": "97e0aed4f7002560",
+      "context": "desp:DespatchAdvice/cac:DespatchSupplierParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='TCKN') or not(cac:Person) or (string-length(normalize-space(string(cac:Person/cbc:FirstName))) != 0   and string-length(normalize-space(string(cac:Person/cbc:FamilyName))) != 0)"
+    },
+    {
+      "code": "TR-UBL-0460",
+      "fingerprint": "72de751c39316961",
+      "context": "desp:DespatchAdvice/cac:DespatchSupplierParty/cac:Party",
+      "test": "not(//desp:DespatchAdvice/cbc:ProfileID = 'IDISIRSALIYE') or count(cac:PartyIdentification/cbc:ID[@schemeID='SEVKIYATNO' and (starts-with(., 'SE-') or starts-with(., 'ES-')) and string-length(.) = 10 and translate(substring(., 4), '0123456789', '') = '']) > 0"
+    },
+    {
+      "code": "TR-UBL-0461",
+      "fingerprint": "91f3e59eb0efe97a",
+      "context": "desp:DespatchAdvice/cac:DeliveryCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID",
+      "test": "contains($PartyIdentificationIDType, concat(',',@schemeID,','))"
+    },
+    {
+      "code": "TR-UBL-0462",
+      "fingerprint": "cd7ab6b487caf5ae",
+      "context": "desp:DespatchAdvice/cac:DeliveryCustomerParty/cac:Party",
+      "test": "count(cac:PartyIdentification/cbc:ID[@schemeID='TCKN'])=1 or count(cac:PartyIdentification/cbc:ID[@schemeID='VKN'])=1"
+    },
+    {
+      "code": "TR-UBL-0463",
+      "fingerprint": "ee4e751562bfa8b4",
+      "context": "desp:DespatchAdvice/cac:DeliveryCustomerParty/cac:Party",
+      "test": "not(count(cac:PartyIdentification/cbc:ID[@schemeID='TCKN'])=1 and count(cac:PartyIdentification/cbc:ID[@schemeID='VKN'])=1)"
+    },
+    {
+      "code": "TR-UBL-0464",
+      "fingerprint": "b83f8f53a281c4c4",
+      "context": "desp:DespatchAdvice/cac:DeliveryCustomerParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='VKN') or cac:PartyName"
+    },
+    {
+      "code": "TR-UBL-0465",
+      "fingerprint": "f430628892def82b",
+      "context": "desp:DespatchAdvice/cac:DeliveryCustomerParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='VKN') or not(cac:PartyName) or string-length(normalize-space(string(cac:PartyName/cbc:Name))) != 0"
+    },
+    {
+      "code": "TR-UBL-0466",
+      "fingerprint": "ad7e7974281083c1",
+      "context": "desp:DespatchAdvice/cac:DeliveryCustomerParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='TCKN') or cac:Person"
+    },
+    {
+      "code": "TR-UBL-0467",
+      "fingerprint": "e2ab6505c2906240",
+      "context": "desp:DespatchAdvice/cac:DeliveryCustomerParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='TCKN') or not(cac:Person) or (string-length(normalize-space(string(cac:Person/cbc:FirstName))) != 0   and string-length(normalize-space(string(cac:Person/cbc:FamilyName))) != 0)"
+    },
+    {
+      "code": "TR-UBL-0468",
+      "fingerprint": "a1cb300014e3bebd",
+      "context": "desp:DespatchAdvice/cac:Shipment",
+      "test": "count(cac:ShipmentStage/cac:TransportMeans/cac:RoadTransport/cbc:LicensePlateID[contains($LicensePlateIDSchemeIDType, concat(',',@schemeID,',')) and normalize-space(.) != '']) > 0"
+    },
+    {
+      "code": "TR-UBL-0469",
+      "fingerprint": "7a554c3372fa1062",
+      "context": "recp:ReceiptAdvice",
+      "test": "contains($ReceiptAdviceTypeCodeList, concat(',',cbc:ReceiptAdviceTypeCode,','))"
+    },
+    {
+      "code": "TR-UBL-0470",
+      "fingerprint": "d3db476e6e600e6e",
+      "context": "recp:ReceiptAdvice",
+      "test": "string-length(normalize-space(string(cbc:ID))) = 16"
+    },
+    {
+      "code": "TR-UBL-0471",
+      "fingerprint": "3c2612d18cf38f20",
+      "context": "recp:ReceiptAdvice",
+      "test": "cbc:CustomizationID = 'TR1.2' or cbc:CustomizationID = 'TR1.2.1'"
+    },
+    {
+      "code": "TR-UBL-0472",
+      "fingerprint": "d4007f4184c85610",
+      "context": "recp:ReceiptAdvice/cbc:UUID",
+      "test": "matches(.,'^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$')"
+    },
+    {
+      "code": "TR-UBL-0473",
+      "fingerprint": "0b75505c28a4d9dc",
+      "context": "recp:ReceiptAdvice/cac:ReceiptLine",
+      "test": "string-length(normalize-space(string(cac:Item/cbc:Name))) != 0"
+    },
+    {
+      "code": "TR-UBL-0474",
+      "fingerprint": "7eef1b5eeaa96510",
+      "context": "recp:ReceiptAdvice/cac:ReceiptLine",
+      "test": "string-length(normalize-space(string(cbc:ID))) != 0 and string(number(cbc:ID)) != 'NaN'"
+    },
+    {
+      "code": "TR-UBL-0475",
+      "fingerprint": "092422cec6ff8564",
+      "context": "recp:ReceiptAdvice/cac:DespatchSupplierParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='VKN') or string-length(cbc:ID)=10"
+    },
+    {
+      "code": "TR-UBL-0476",
+      "fingerprint": "79d99ac44db45fe6",
+      "context": "recp:ReceiptAdvice/cac:DespatchSupplierParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='TCKN') or string-length(cbc:ID)=11"
+    },
+    {
+      "code": "TR-UBL-0477",
+      "fingerprint": "89403da23e93e79e",
+      "context": "recp:ReceiptAdvice/cac:DeliveryCustomerParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='VKN') or string-length(cbc:ID)=10"
+    },
+    {
+      "code": "TR-UBL-0478",
+      "fingerprint": "9634bea324dbac2f",
+      "context": "recp:ReceiptAdvice/cac:DeliveryCustomerParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='TCKN') or string-length(cbc:ID)=11"
+    },
+    {
+      "code": "TR-UBL-0479",
+      "fingerprint": "8e2ff4247e8ed512",
+      "context": "recp:ReceiptAdvice/cac:BuyerCustomerParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='VKN') or string-length(cbc:ID)=10"
+    },
+    {
+      "code": "TR-UBL-0480",
+      "fingerprint": "09dde94990366307",
+      "context": "recp:ReceiptAdvice/cac:BuyerCustomerParty/cac:Party/cac:PartyIdentification",
+      "test": "not(cbc:ID/@schemeID='TCKN') or string-length(cbc:ID)=11"
+    },
+    {
+      "code": "TR-UBL-0481",
+      "fingerprint": "a181a3a60279040f",
+      "context": "recp:ReceiptAdvice/cac:DespatchSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID",
+      "test": "contains($PartyIdentificationIDType, concat(',',@schemeID,','))"
+    },
+    {
+      "code": "TR-UBL-0482",
+      "fingerprint": "a5e424c50fa55295",
+      "context": "recp:ReceiptAdvice/cac:DespatchSupplierParty/cac:Party",
+      "test": "count(cac:PartyIdentification/cbc:ID[@schemeID='TCKN'])=1 or count(cac:PartyIdentification/cbc:ID[@schemeID='VKN'])=1"
+    },
+    {
+      "code": "TR-UBL-0483",
+      "fingerprint": "88e256dfb7882195",
+      "context": "recp:ReceiptAdvice/cac:DespatchSupplierParty/cac:Party",
+      "test": "not(count(cac:PartyIdentification/cbc:ID[@schemeID='TCKN'])=1 and count(cac:PartyIdentification/cbc:ID[@schemeID='VKN'])=1)"
+    },
+    {
+      "code": "TR-UBL-0484",
+      "fingerprint": "0282bb9439fb6747",
+      "context": "recp:ReceiptAdvice/cac:DespatchSupplierParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='VKN') or cac:PartyName"
+    },
+    {
+      "code": "TR-UBL-0485",
+      "fingerprint": "11c3f6d519ca4c2c",
+      "context": "recp:ReceiptAdvice/cac:DespatchSupplierParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='VKN') or not(cac:PartyName) or string-length(normalize-space(string(cac:PartyName/cbc:Name))) != 0"
+    },
+    {
+      "code": "TR-UBL-0486",
+      "fingerprint": "717a9ebbcec6ebff",
+      "context": "recp:ReceiptAdvice/cac:DespatchSupplierParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='TCKN') or cac:Person"
+    },
+    {
+      "code": "TR-UBL-0487",
+      "fingerprint": "27608299a5bb132c",
+      "context": "recp:ReceiptAdvice/cac:DespatchSupplierParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='TCKN') or not(cac:Person) or (string-length(normalize-space(string(cac:Person/cbc:FirstName))) != 0   and string-length(normalize-space(string(cac:Person/cbc:FamilyName))) != 0)"
+    },
+    {
+      "code": "TR-UBL-0488",
+      "fingerprint": "fa375e4e683d1f1c",
+      "context": "recp:ReceiptAdvice/cac:DeliveryCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID",
+      "test": "contains($PartyIdentificationIDType, concat(',',@schemeID,','))"
+    },
+    {
+      "code": "TR-UBL-0489",
+      "fingerprint": "a94e29ce98e8081f",
+      "context": "recp:ReceiptAdvice/cac:DeliveryCustomerParty/cac:Party",
+      "test": "count(cac:PartyIdentification/cbc:ID[@schemeID='TCKN'])=1 or count(cac:PartyIdentification/cbc:ID[@schemeID='VKN'])=1"
+    },
+    {
+      "code": "TR-UBL-0490",
+      "fingerprint": "b87c2d6ed48aee51",
+      "context": "recp:ReceiptAdvice/cac:DeliveryCustomerParty/cac:Party",
+      "test": "not(count(cac:PartyIdentification/cbc:ID[@schemeID='TCKN'])=1 and count(cac:PartyIdentification/cbc:ID[@schemeID='VKN'])=1)"
+    },
+    {
+      "code": "TR-UBL-0491",
+      "fingerprint": "23b00d0831c32eb4",
+      "context": "recp:ReceiptAdvice/cac:DeliveryCustomerParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='VKN') or cac:PartyName"
+    },
+    {
+      "code": "TR-UBL-0492",
+      "fingerprint": "96aab407c1feb8c8",
+      "context": "recp:ReceiptAdvice/cac:DeliveryCustomerParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='VKN') or not(cac:PartyName) or string-length(normalize-space(string(cac:PartyName/cbc:Name))) != 0"
+    },
+    {
+      "code": "TR-UBL-0493",
+      "fingerprint": "b3846935db09d70a",
+      "context": "recp:ReceiptAdvice/cac:DeliveryCustomerParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='TCKN') or cac:Person"
+    },
+    {
+      "code": "TR-UBL-0494",
+      "fingerprint": "9f60b895842c965d",
+      "context": "recp:ReceiptAdvice/cac:DeliveryCustomerParty/cac:Party",
+      "test": "not(cac:PartyIdentification/cbc:ID/@schemeID='TCKN') or not(cac:Person) or (string-length(normalize-space(string(cac:Person/cbc:FirstName))) != 0   and string-length(normalize-space(string(cac:Person/cbc:FamilyName))) != 0)"
+    }
+  ]
+}

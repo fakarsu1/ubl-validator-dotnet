@@ -1,0 +1,5 @@
+# Official files must stay byte-identical to their source (their SHA-256 is checked), so git must not touch line endings.
+src/UblValidator/RuleSets/Gib/schematron/** -text
+src/UblValidator/RuleSets/Gib/xsd/** -text
+src/UblValidator/Schematron/SchXslt2/** -text
+tests/UblValidator.Tests/Samples/** -text

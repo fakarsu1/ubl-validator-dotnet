@@ -1,0 +1,44 @@
+name: gib-rules
+
+# Checks that the embedded GİB files match GİB's official downloads: on every change to them, and weekly to
+# notice when GİB publishes new rules.
+
+on:
+  pull_request:
+    paths: ["src/UblValidator/RuleSets/Gib/**"]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - id: verify
+        run: dotnet run scripts/verify-gib-rules.cs | tee "$RUNNER_TEMP/verify.txt"
+      - name: Open an issue when GİB's files changed
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="GİB rule files changed"
+          if [ -z "$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[].number')" ]; then
+            {
+              echo "GİB published new rule files. To update them, follow \"Updating the GİB rules\" in CONTRIBUTING.md"
+              echo "and write \"Closes #<this issue>\" in the pull request."
+              echo
+              echo '```'
+              cat "$RUNNER_TEMP/verify.txt"
+              echo '```'
+            } > "$RUNNER_TEMP/body.md"
+            gh label create rules --description "Official rule files" --force
+            gh issue create --title "$title" --label rules --body-file "$RUNNER_TEMP/body.md"
+          fi

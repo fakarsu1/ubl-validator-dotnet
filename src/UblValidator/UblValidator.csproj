@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <PackageId>UblValidator.Net</PackageId>
+    <!-- Released versions come from the git tag (vX.Y.Z); see .github/workflows/release.yml. -->
+    <Version>0.0.0-dev</Version>
+    <RootNamespace>UblValidator</RootNamespace>
+    <Description>UBL XSD + Schematron validation for .NET. Built-in GİB UBL-TR (e-Fatura / e-Arşiv / e-İrsaliye) rules.</Description>
+    <PackageTags>ubl;schematron;xsd;validation;e-invoice;einvoice;ubl-tr;e-fatura;e-arsiv;e-irsaliye;gib</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Guards the public API against breaking changes; set PackageValidationBaselineVersion after the first release. -->
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
+    <PackageReference Include="SaxonCS-HE" Version="13.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Rule files and the Schematron transpiler ship inside the assembly: the library never reads the network or the file system for them. -->
+    <EmbeddedResource Include="RuleSets/**/*.xml;RuleSets/**/*.xsd;RuleSets/**/*.json" LogicalName="RuleSets/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Schematron/SchXslt2/transpile.xsl" LogicalName="Schematron/SchXslt2/transpile.xsl" />
+    <None Include="../../README.md;../../THIRD-PARTY-NOTICES.md;../../assets/icon.png" Pack="true" PackagePath="/" />
+    <None Include="Schematron/SchXslt2/LICENSE" Pack="true" PackagePath="licenses/SchXslt2-LICENSE.txt" />
+    <InternalsVisibleTo Include="UblValidator.Tests" />
+    <InternalsVisibleTo Include="CodeRegistry" />
+  </ItemGroup>
+
+</Project>

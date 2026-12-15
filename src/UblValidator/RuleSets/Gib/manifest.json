@@ -1,0 +1,129 @@
+{
+  "name": "GİB UBL-TR",
+  "publisher": "Gelir İdaresi Başkanlığı (Turkish Revenue Administration)",
+  "version": "2026.07.27",
+  "versionNote": "Date of the Schematron files in the e-Fatura package; the UBL-TR 1.2.1 schemas are OASIS UBL 2.1.",
+  "retrieved": "2026-12-14",
+  "sources": [
+    {
+      "url": "https://ebelge.gib.gov.tr/dosyalar/kilavuzlar/e-FaturaPaketi.zip",
+      "files": [
+        {
+          "path": "schematron/UBL-TR_Codelist.xml",
+          "entry": "e-FaturaPaketi/schematron/UBL-TR_Codelist.xml",
+          "sha256": "60aa2e531c21f99b522a2b72872f07bedebc57e00b0a1a6816a74dcd50100292"
+        },
+        {
+          "path": "schematron/UBL-TR_Common_Schematron.xml",
+          "entry": "e-FaturaPaketi/schematron/UBL-TR_Common_Schematron.xml",
+          "sha256": "44daa43d9c13bbf02c55db104c7199138779d329ab74d2c4b2ed751742dea8a4"
+        },
+        {
+          "path": "schematron/UBL-TR_Main_Schematron.xml",
+          "entry": "e-FaturaPaketi/schematron/UBL-TR_Main_Schematron.xml",
+          "sha256": "a0a2794374108a3ebd4e472c748629d5e398ea9f63e67d3330fc1673999a4dab"
+        }
+      ]
+    },
+    {
+      "url": "https://ebelge.gib.gov.tr/dosyalar/kilavuzlar/UBL-TR1.2.1_Paketi.zip",
+      "files": [
+        {
+          "path": "xsd/ubl/common/CCTS_CCT_SchemaModule-2.1.xsd",
+          "entry": "UBLTR_1.2.1_Paketi/xsdrt/common/CCTS_CCT_SchemaModule-2.1.xsd",
+          "sha256": "dd546e4809df86b6445589f69f0d6c9df162840ae386574ddfc1da7638103e15"
+        },
+        {
+          "path": "xsd/ubl/common/UBL-CommonAggregateComponents-2.1.xsd",
+          "entry": "UBLTR_1.2.1_Paketi/xsdrt/common/UBL-CommonAggregateComponents-2.1.xsd",
+          "sha256": "186085d67e0daf5bbe78427259ee3df15b3043bd6676b50b0652d264e10bed91"
+        },
+        {
+          "path": "xsd/ubl/common/UBL-CommonBasicComponents-2.1.xsd",
+          "entry": "UBLTR_1.2.1_Paketi/xsdrt/common/UBL-CommonBasicComponents-2.1.xsd",
+          "sha256": "9e7eb96aaba1bf2092c52d3ccb8c881a710cc48111c568e3eae29746dd6b1cab"
+        },
+        {
+          "path": "xsd/ubl/common/UBL-CommonExtensionComponents-2.1.xsd",
+          "entry": "UBLTR_1.2.1_Paketi/xsdrt/common/UBL-CommonExtensionComponents-2.1.xsd",
+          "sha256": "1829b0a0dd61589edf59f400cd299e59edd42a6b33360026956f52aed4f83a74"
+        },
+        {
+          "path": "xsd/ubl/common/UBL-CommonSignatureComponents-2.1.xsd",
+          "entry": "UBLTR_1.2.1_Paketi/xsdrt/common/UBL-CommonSignatureComponents-2.1.xsd",
+          "sha256": "4fa9e2370100040fe14c43e135ef77e2eb66b21cb8dbfc2ffb8d82ae991fe92e"
+        },
+        {
+          "path": "xsd/ubl/common/UBL-CoreComponentParameters-2.1.xsd",
+          "entry": "UBLTR_1.2.1_Paketi/xsdrt/common/UBL-CoreComponentParameters-2.1.xsd",
+          "sha256": "8be3379dbdcbcc7802fafdd16bac72c48fff1c0bb364213a31a17911dd06100b"
+        },
+        {
+          "path": "xsd/ubl/common/UBL-ExtensionContentDataType-2.1.xsd",
+          "entry": "UBLTR_1.2.1_Paketi/xsdrt/common/UBL-ExtensionContentDataType-2.1.xsd",
+          "sha256": "fcee77a11870208e6377ea6311b9f2a050bca24bdad8606ea02d71e9f9e72f8d"
+        },
+        {
+          "path": "xsd/ubl/common/UBL-QualifiedDataTypes-2.1.xsd",
+          "entry": "UBLTR_1.2.1_Paketi/xsdrt/common/UBL-QualifiedDataTypes-2.1.xsd",
+          "sha256": "7dcb156e610239c97ae70940cf4653b88e48c3595bf5f56a2204a32e2893e6cf"
+        },
+        {
+          "path": "xsd/ubl/common/UBL-SignatureAggregateComponents-2.1.xsd",
+          "entry": "UBLTR_1.2.1_Paketi/xsdrt/common/UBL-SignatureAggregateComponents-2.1.xsd",
+          "sha256": "9234c2ca48dbfa9a22a786112bb075c5922a305170920eaab1e3c04fa0b7344b"
+        },
+        {
+          "path": "xsd/ubl/common/UBL-SignatureBasicComponents-2.1.xsd",
+          "entry": "UBLTR_1.2.1_Paketi/xsdrt/common/UBL-SignatureBasicComponents-2.1.xsd",
+          "sha256": "0fbe2d7afff0c1e11164b8ec83e13f18801021c3c87e390a9d76f9cf862f6a64"
+        },
+        {
+          "path": "xsd/ubl/common/UBL-UnqualifiedDataTypes-2.1.xsd",
+          "entry": "UBLTR_1.2.1_Paketi/xsdrt/common/UBL-UnqualifiedDataTypes-2.1.xsd",
+          "sha256": "09052d406b4293e2a5f9c2bfee6df10ad4d8d5f0b36e24a6349d7f7936d89eb6"
+        },
+        {
+          "path": "xsd/ubl/common/UBL-XAdESv132-2.1.xsd",
+          "entry": "UBLTR_1.2.1_Paketi/xsdrt/common/UBL-XAdESv132-2.1.xsd",
+          "sha256": "a4f726bcf8cc3f7d9ffa4dab99e005535a8e8b60dced1e5d94578d2e05afa96e"
+        },
+        {
+          "path": "xsd/ubl/common/UBL-XAdESv141-2.1.xsd",
+          "entry": "UBLTR_1.2.1_Paketi/xsdrt/common/UBL-XAdESv141-2.1.xsd",
+          "sha256": "3f9d50cd07e6ee9b81adfe198e43bed5ee945995511c13a41b4f07667d619625"
+        },
+        {
+          "path": "xsd/ubl/common/UBL-xmldsig-core-schema-2.1.xsd",
+          "entry": "UBLTR_1.2.1_Paketi/xsdrt/common/UBL-xmldsig-core-schema-2.1.xsd",
+          "sha256": "101909c9f06456d61ddcc4fb982f1d40dc357b439f393b1a2eb46e42acd60809"
+        },
+        {
+          "path": "xsd/ubl/maindoc/UBL-ApplicationResponse-2.1.xsd",
+          "entry": "UBLTR_1.2.1_Paketi/xsdrt/maindoc/UBL-ApplicationResponse-2.1.xsd",
+          "sha256": "f6e1087c2d9a3d3e47feab5cbf16f4340a4a60f8f7452bcf2ae53148977d049f"
+        },
+        {
+          "path": "xsd/ubl/maindoc/UBL-CreditNote-2.1.xsd",
+          "entry": "UBLTR_1.2.1_Paketi/xsdrt/maindoc/UBL-CreditNote-2.1.xsd",
+          "sha256": "1e117b6c1ab713604b29b0d685442a81a0c78a82575445ee8c43e6050cda7454"
+        },
+        {
+          "path": "xsd/ubl/maindoc/UBL-DespatchAdvice-2.1.xsd",
+          "entry": "UBLTR_1.2.1_Paketi/xsdrt/maindoc/UBL-DespatchAdvice-2.1.xsd",
+          "sha256": "5ed0dd52359da01ae8bd3d63b3134ad510a333b534f9df057aafdbb8c0f194bb"
+        },
+        {
+          "path": "xsd/ubl/maindoc/UBL-Invoice-2.1.xsd",
+          "entry": "UBLTR_1.2.1_Paketi/xsdrt/maindoc/UBL-Invoice-2.1.xsd",
+          "sha256": "b68a25ae3d99435f4e4a39809939183dc8b5d687aeebf2d023f4d4c2a436749e"
+        },
+        {
+          "path": "xsd/ubl/maindoc/UBL-ReceiptAdvice-2.1.xsd",
+          "entry": "UBLTR_1.2.1_Paketi/xsdrt/maindoc/UBL-ReceiptAdvice-2.1.xsd",
+          "sha256": "9f4637fa5d439ba550807ad5a9afd59f98d215c580583d2fc72eda9a815bb1ca"
+        }
+      ]
+    }
+  ]
+}
