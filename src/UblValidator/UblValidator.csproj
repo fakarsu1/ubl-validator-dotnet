@@ -3,8 +3,9 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <PackageId>UblValidator.Net</PackageId>
-    <!-- Released versions come from the git tag (vX.Y.Z); see .github/workflows/release.yml. -->
-    <Version>0.0.0-dev</Version>
+    <!-- Released versions come from the git tag (vX.Y.Z); see .github/workflows/release.yml.
+         Other builds are never published; 999 keeps them above the baseline version, as package validation requires. -->
+    <Version>999.0.0-dev</Version>
     <RootNamespace>UblValidator</RootNamespace>
     <Description>UBL XSD + Schematron validation for .NET. Built-in GİB UBL-TR (e-Fatura / e-Arşiv / e-İrsaliye) rules.</Description>
     <PackageTags>ubl;schematron;xsd;validation;e-invoice;einvoice;ubl-tr;e-fatura;e-arsiv;e-irsaliye;gib</PackageTags>
@@ -12,8 +13,9 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <!-- Guards the public API against breaking changes; set PackageValidationBaselineVersion after the first release. -->
+    <!-- dotnet pack fails when the public API breaks compared with this published version. Raise it after each release. -->
     <EnablePackageValidation>true</EnablePackageValidation>
+    <PackageValidationBaselineVersion>0.1.0</PackageValidationBaselineVersion>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
