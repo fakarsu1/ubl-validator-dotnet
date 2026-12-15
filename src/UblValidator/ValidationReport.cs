@@ -24,8 +24,8 @@ public sealed record ValidationReport
 
     /// <summary>
     /// Whether the Schematron business rules <em>ran</em>, not whether they passed; see <see cref="IsValid"/> for
-    /// that. <see langword="false"/> when the document is not well-formed or fails XML Schema validation, because
-    /// business rules on a malformed document give misleading results.
+    /// that. <see langword="false"/> when the document is not well-formed, fails XML Schema validation or is of a type
+    /// the rule set does not cover, because business rules on such a document give misleading results.
     /// </summary>
     public required bool SchematronChecked { get; init; }
 

@@ -1,3 +1,4 @@
+using System.Xml;
 using UblValidator.Schematron;
 using UblValidator.Xsd;
 
@@ -7,6 +8,13 @@ namespace UblValidator;
 internal static class Gib
 {
     private const string Root = "RuleSets/Gib/";
+
+    private static readonly HashSet<XmlQualifiedName> RootsWithoutSchema =
+    [
+        new("StandardBusinessDocument", "http://www.unece.org/cefact/namespaces/StandardBusinessDocumentHeader"),
+        new("ProcessUserAccount", "http://www.hr-xml.org/3"),
+        new("CancelUserAccount", "http://www.hr-xml.org/3"),
+    ];
 
     public static RuleSet Create(string name, string type)
     {
@@ -25,6 +33,7 @@ internal static class Gib
                 Root + "xsd/ubl/maindoc/UBL-DespatchAdvice-2.1.xsd",
                 Root + "xsd/ubl/maindoc/UBL-ReceiptAdvice-2.1.xsd",
                 Root + "xsd/ubl/maindoc/UBL-CreditNote-2.1.xsd"),
-            CodeMap.LoadEmbedded(Root + "codes.json"));
+            CodeMap.LoadEmbedded(Root + "codes.json"),
+            RootsWithoutSchema);
     }
 }

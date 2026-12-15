@@ -94,6 +94,37 @@ public class GibRuleSetTests
         Assert.Contains(report.Issues, i => i.Message.Contains("UBLVersionID", StringComparison.Ordinal));
     }
 
+    [Theory]
+    [InlineData("<foo/>")]
+    [InlineData("<Invoice/>")]
+    [InlineData("<Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-9\"/>")]
+    [InlineData("<Order xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Order-2\"/>")]
+    public void Unknown_document_type_is_an_error(string xml)
+    {
+        foreach (var ruleSet in new[] { RuleSet.GibEFatura, RuleSet.GibEArsiv, RuleSet.GibEIrsaliye })
+        {
+            var report = ValidateXml(xml, ruleSet);
+
+            Assert.False(report.IsValid);
+            Assert.False(report.SchemaChecked);
+            Assert.False(report.SchematronChecked);
+            var issue = Assert.Single(report.Issues);
+            Assert.Contains("does not cover this document type", issue.Message, StringComparison.Ordinal);
+            Assert.Equal(1, issue.LineNumber);
+        }
+    }
+
+    [Theory]
+    [InlineData("ProcessUserAccount")]
+    [InlineData("CancelUserAccount")]
+    public void User_account_documents_get_the_business_rules(string type)
+    {
+        var report = ValidateXml($"<{type} xmlns=\"http://www.hr-xml.org/3\"><ApplicationArea xmlns=\"http://www.openapplications.org/oagis/9\"/></{type}>", RuleSet.GibEFatura);
+
+        Assert.True(report.SchematronChecked);
+        Assert.Contains(report.Issues, i => i.Source == IssueSource.Schematron);
+    }
+
     [Fact]
     public async Task Async_and_sync_give_the_same_result()
     {

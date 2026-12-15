@@ -29,7 +29,7 @@
     <EmbeddedResource Include="RuleSets/**/*.xml;RuleSets/**/*.xsd;RuleSets/**/*.json" LogicalName="RuleSets/%(RecursiveDir)%(Filename)%(Extension)" />
     <EmbeddedResource Include="Schematron/SchXslt2/transpile.xsl" LogicalName="Schematron/SchXslt2/transpile.xsl" />
     <None Include="../../README.md;../../THIRD-PARTY-NOTICES.md;../../assets/icon.png" Pack="true" PackagePath="/" />
-    <None Include="Schematron/SchXslt2/LICENSE" Pack="true" PackagePath="licenses/SchXslt2-LICENSE.txt" />
+    <None Include="Schematron/SchXslt2/LICENSE" Pack="true" PackagePath="licenses/SchXslt2/" />
     <InternalsVisibleTo Include="UblValidator.Tests" />
     <InternalsVisibleTo Include="CodeRegistry" />
   </ItemGroup>

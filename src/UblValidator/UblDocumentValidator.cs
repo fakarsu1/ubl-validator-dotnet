@@ -64,9 +64,9 @@ public sealed partial class UblDocumentValidator
         var wellFormed = true;
         try
         {
-            var rootNamespace = ReadRootNamespace(Rewind(document));
+            var (root, line, position) = ReadRoot(Rewind(document));
             var schemas = ruleSet.Schemas;
-            if (schemas is not null && schemas.Covers(rootNamespace))
+            if (schemas is not null && schemas.Covers(root.Namespace))
             {
                 issues.AddRange(schemas.Validate(Rewind(document), cancellationToken));
                 schemaValidated = true;
@@ -74,6 +74,19 @@ public sealed partial class UblDocumentValidator
             else
             {
                 CheckWellFormed(Rewind(document), cancellationToken);
+                if (ruleSet.RootsWithoutSchema is { } known && !known.Contains(root))
+                {
+                    // No rule would match the document, so without this it would pass unchecked.
+                    issues.Add(new ValidationIssue
+                    {
+                        Source = IssueSource.Schema,
+                        Severity = IssueSeverity.Error,
+                        Message = $"Rule set '{ruleSet.Name}' does not cover this document type: root element '{root.Name}' in "
+                            + (root.Namespace.Length == 0 ? "no namespace." : $"namespace '{root.Namespace}'."),
+                        LineNumber = line,
+                        LinePosition = position,
+                    });
+                }
             }
         }
         catch (XmlException e)
@@ -144,11 +157,12 @@ public sealed partial class UblDocumentValidator
         return stream;
     }
 
-    private static string ReadRootNamespace(Stream document)
+    private static (XmlQualifiedName Name, int Line, int Position) ReadRoot(Stream document)
     {
         using var reader = XmlReader.Create(document, SecureXml.Settings());
         reader.MoveToContent();
-        return reader.NamespaceURI;
+        var position = (IXmlLineInfo)reader;
+        return (new XmlQualifiedName(reader.LocalName, reader.NamespaceURI), position.LineNumber, position.LinePosition);
     }
 
     private static void CheckWellFormed(Stream document, CancellationToken cancellationToken)
