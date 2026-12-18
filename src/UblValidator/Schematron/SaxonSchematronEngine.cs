@@ -118,8 +118,9 @@ internal sealed class SaxonSchematronEngine : ISchematronEngine
         : File.OpenRead(uri.LocalPath);
 
     /// <summary>
-    /// Serves embedded files, leaves local files to Saxon, and refuses everything else, so that neither the
-    /// rules nor a document can make the library reach the network.
+    /// Serves embedded and local files, and refuses everything else, so that neither the rules nor a document can
+    /// make the library reach the network. Local files are loaded here, not left to Saxon, because Saxon does not
+    /// fall back to its own loading once a resolver is set: includes in a rule file would not be found.
     /// </summary>
     private IResource? Resolve(ResourceRequest request)
     {
@@ -137,9 +138,17 @@ internal sealed class SaxonSchematronEngine : ISchematronEngine
             return new NodeResource(builder.Build(stream));
         }
 
-        return uri.IsFile
-            ? null
-            : throw new InvalidOperationException($"Refusing to load '{uri}': only embedded and local files are allowed.");
+        if (uri.IsFile)
+        {
+            var builder = _processor.NewDocumentBuilder();
+            builder.BaseUri = uri;
+            using var stream = File.OpenRead(uri.LocalPath);
+            using var reader = XmlReader.Create(stream, SecureXml.Settings(), uri.AbsoluteUri);
+            return new NodeResource(builder.Build(reader));
+        }
+
+        throw new InvalidOperationException(
+            $"Refusing to load '{uri}': the library never reaches the network. Download the file and load it from disk.");
     }
 
     private sealed class Compiled(SaxonSchematronEngine engine, XsltExecutable executable, XdmNode stylesheet) : ICompiledSchematron

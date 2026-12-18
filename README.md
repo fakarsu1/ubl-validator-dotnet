@@ -3,7 +3,7 @@
 UBL XSD + Schematron validation for .NET. Built-in **GİB UBL-TR** rules for Turkish **e-Fatura**, **e-Arşiv** and **e-İrsaliye**.
 
 - Runs the **official GİB Schematron rules** unchanged: all 494 checks, not a hand-written subset.
-- Validates against the **UBL 2.1 XML Schemas** first, then runs the business rules.
+- Validates against GİB's **UBL-TR XML Schemas** first, then runs the business rules.
 - Gives every GİB rule a **stable issue code** (`TR-UBL-0042`) that your code can rely on across rule updates.
 - Works **offline**: rule files are embedded in the package, and the library never reaches the network.
 - Runs **your own Schematron rules** as well.
@@ -146,7 +146,7 @@ To run **only** your rules, validate once with `companyRules`.
 
 - Without dependency injection, create the rule set once and reuse it: `RuleSet.FromSchematronFile("rules/company.sch")`. Each call compiles the rules again.
 - Values of `let` variables can be replaced without editing the file. Each value is an XPath expression, so quote strings: `AddSchematronFile("company", path, new Dictionary<string, string> { ["prefix"] = "'SO-'" })`. An unknown name is an error.
-- Includes are resolved relative to the file. The rules may read local files but never the network.
+- Includes are resolved relative to the file. The rules may read local files but never the network: to use rules from a URL, download them yourself, ideally checking a hash, and load the local file.
 - Issues carry `SourceRuleId` (the assertion's `id`) and `Fingerprint`, but no `Code`.
 
 ## Where the rules come from
@@ -154,7 +154,7 @@ To run **only** your rules, validate once with `companyRules`.
 Every GİB file is a byte-identical copy of GİB's official downloads, recorded with its SHA-256 in [`manifest.json`](https://github.com/fakarsu1/ubl-validator-dotnet/blob/main/src/UblValidator/RuleSets/Gib/manifest.json):
 
 - [e-Fatura package](https://ebelge.gib.gov.tr/dosyalar/kilavuzlar/e-FaturaPaketi.zip): the Schematron rules.
-- [UBL-TR 1.2.1 package](https://ebelge.gib.gov.tr/dosyalar/kilavuzlar/UBL-TR1.2.1_Paketi.zip): the UBL 2.1 schemas.
+- [UBL-TR 1.2.1 package](https://ebelge.gib.gov.tr/dosyalar/kilavuzlar/UBL-TR1.2.1_Paketi.zip): the UBL-TR schemas, GİB's stricter version of the UBL 2.1 schemas (for example, `UBLExtensions` and `ProfileID` are required).
 
 CI checks the copies against GİB's site every week and opens an issue when GİB publishes new files.
 

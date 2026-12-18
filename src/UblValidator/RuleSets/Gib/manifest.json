@@ -2,7 +2,7 @@
   "name": "GİB UBL-TR",
   "publisher": "Gelir İdaresi Başkanlığı (Turkish Revenue Administration)",
   "version": "2026.07.27",
-  "versionNote": "Date of the Schematron files in the e-Fatura package; the UBL-TR 1.2.1 schemas are OASIS UBL 2.1.",
+  "versionNote": "Date of the Schematron files in the e-Fatura package; the UBL-TR 1.2.1 schemas are GİB's restriction of the OASIS UBL 2.1 schemas, not the OASIS files.",
   "retrieved": "2026-12-14",
   "sources": [
     {
