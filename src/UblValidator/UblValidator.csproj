@@ -13,9 +13,10 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <!-- dotnet pack fails when the public API breaks compared with this published version. Raise it after each release. -->
+    <!-- dotnet pack fails when the public API breaks compared with PackageValidationBaselineVersion, a published
+         version. CI sets it from the newest release tag (scripts/package-baseline.sh), so it follows each release.
+         Locally it is unset unless you pass it: -p:PackageValidationBaselineVersion=0.1.1 -->
     <EnablePackageValidation>true</EnablePackageValidation>
-    <PackageValidationBaselineVersion>0.1.0</PackageValidationBaselineVersion>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
