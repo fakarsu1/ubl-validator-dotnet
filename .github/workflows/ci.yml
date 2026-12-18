@@ -13,9 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the release tags, for the API baseline
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
+      - name: Compare the public API with the newest release
+        run: echo "PackageValidationBaselineVersion=$(scripts/package-baseline.sh)" >> "$GITHUB_ENV"
       - run: dotnet build -c Release
       - run: dotnet test --project tests/UblValidator.Tests -c Release --no-build
       - run: dotnet pack src/UblValidator -c Release --no-build -o artifacts
