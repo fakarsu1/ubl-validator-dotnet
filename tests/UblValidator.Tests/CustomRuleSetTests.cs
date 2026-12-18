@@ -60,6 +60,37 @@ public sealed class CustomRuleSetTests : IDisposable
     }
 
     [Fact]
+    public void Includes_are_resolved_relative_to_the_file()
+    {
+        var directory = Directory.CreateTempSubdirectory();
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(directory.FullName, "parts"));
+            File.WriteAllText(Path.Combine(directory.FullName, "parts", "invoice.sch"), """
+                <pattern xmlns="http://purl.oclc.org/dsdl/schematron">
+                  <rule context="*:Invoice">
+                    <assert id="from-include" test="false()">Comes from the included file.</assert>
+                  </rule>
+                </pattern>
+                """);
+            var main = Path.Combine(directory.FullName, "main.sch");
+            File.WriteAllText(main, """
+                <schema xmlns="http://purl.oclc.org/dsdl/schematron" queryBinding="xslt3">
+                  <include href="parts/invoice.sch"/>
+                </schema>
+                """);
+
+            var report = Validate(RuleSet.FromSchematronFile(main));
+
+            Assert.Equal("from-include", Assert.Single(report.Issues).SourceRuleId);
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
+    [Fact]
     public void Rules_cannot_reach_the_network()
     {
         File.WriteAllText(_path, Schema.Replace(
@@ -68,7 +99,7 @@ public sealed class CustomRuleSetTests : IDisposable
             StringComparison.Ordinal));
 
         var error = Assert.ThrowsAny<Exception>(() => Validate(RuleSet.FromSchematronFile(_path)));
-        Assert.Contains("only embedded and local files", error.ToString(), StringComparison.Ordinal);
+        Assert.Contains("never reaches the network", error.ToString(), StringComparison.Ordinal);
     }
 
     [Fact]
