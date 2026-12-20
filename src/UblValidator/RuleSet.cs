@@ -16,6 +16,8 @@ public sealed class RuleSet
     // GİB publishes one set of rules for both, so they are compiled once and shared; only the name differs.
     private static readonly Lazy<RuleSet> GibEIrsaliyeInstance = new(() => new RuleSet("GIB UBL-TR e-İrsaliye", GibEFatura));
 
+    private static readonly Lazy<RuleSet> En16931Instance = new(En16931Rules.Create);
+
     private readonly Lazy<ICompiledSchematron> _schematron;
     private readonly Lazy<SchemaSet?> _schemas;
 
@@ -67,6 +69,17 @@ public sealed class RuleSet
     /// compilation, so warming up both costs no more than warming up one.
     /// </remarks>
     public static RuleSet GibEIrsaliye => GibEIrsaliyeInstance.Value;
+
+    /// <summary>
+    /// The European standard <b>EN 16931</b> in UBL syntax: invoices (<c>Invoice</c>) and credit notes
+    /// (<c>CreditNote</c>), checked against the OASIS UBL 2.1 schemas and the CEN/TC 434 business rules.
+    /// </summary>
+    /// <remarks>
+    /// <see cref="ValidationIssue.Code"/> is the rule's own id, such as <c>BR-CO-15</c>. Many rules are warnings,
+    /// for example <c>UBL-CR-*</c> for elements EN 16931 does not use; warnings do not make a document invalid.
+    /// This is the core standard; national and Peppol rules (XRechnung, Peppol BIS) add their own on top.
+    /// </remarks>
+    public static RuleSet En16931 => En16931Instance.Value;
 
     /// <summary>Name of the rule set, shown in reports.</summary>
     public string Name { get; }

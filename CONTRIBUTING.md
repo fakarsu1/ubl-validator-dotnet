@@ -38,15 +38,31 @@ CI checks the embedded files against GİB's site every week, and opens an issue 
    files over the old ones **without editing them**.
 2. Update `version`, `retrieved` and every changed file's `sha256` in `manifest.json`.
 3. Run `dotnet run --project tools/CodeRegistry`. New rules get new codes, and removed rules are marked `retired`.
-4. Run `dotnet run scripts/verify-gib-rules.cs` and the tests.
+4. Run `dotnet run scripts/verify-rules.cs Gib` and the tests.
 5. In the pull request, write `Closes #<issue number>` and list the added and retired codes. If a rule only changed
    its expression and you believe its meaning is the same, you may keep its old code: edit `codes.json` by hand and
    explain why. A maintainer must approve this, and the append-only check must be overridden.
 
+## Updating the EN 16931 rules
+
+CI checks every week whether CEN/TC 434 published a newer release, and opens an issue when it did.
+
+1. Download `en16931-ubl-<version>.zip` from the [release](https://github.com/ConnectingEurope/eInvoicing-EN16931/releases)
+   and the source archive of the same tag. Copy these over the old copies **without editing them**:
+   `schematron/preprocessed/EN16931-UBL-validation-preprocessed.sch` and `LICENSE.txt` into
+   `src/UblValidator/RuleSets/En16931/`, and the contents of `test/Invoice-unit-UBL` and `test/CreditNote-unit-UBL`
+   into `tests/UblValidator.Tests/Samples/En16931/unit/Invoice` and `.../CreditNote`.
+2. Update the URLs, `version`, `retrieved` and every changed file's `sha256` in
+   `src/UblValidator/RuleSets/En16931/manifest.json`.
+3. Run `dotnet run scripts/verify-rules.cs En16931` and the tests. The publisher's unit tests must all pass.
+4. In the pull request, write `Closes #<issue number>` and link the release notes. The codes are the publisher's
+   rule ids, so there is no `codes.json` to update.
+
 ## Issue codes are append-only
 
-Applications act on codes, so a code must keep its meaning forever. CI rejects a pull request that removes a code
-or points it at a different rule. Retiring a code is allowed; reusing one is not.
+GİB's codes are assigned by this project, in `codes.json`. Applications act on codes, so a code must keep its
+meaning forever. CI rejects a pull request that removes a code or points it at a different rule. Retiring a code is
+allowed; reusing one is not.
 
 ## Rule sets for other countries
 

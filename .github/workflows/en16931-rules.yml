@@ -1,0 +1,47 @@
+name: en16931-rules
+
+# Checks that the embedded EN 16931 files match the official downloads on every change to them, and checks weekly
+# whether CEN/TC 434 published a newer release of the rules.
+
+on:
+  pull_request:
+    paths: ["src/UblValidator/RuleSets/En16931/**"]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  verify:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - run: dotnet run scripts/verify-rules.cs En16931
+
+  newer-release:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Open an issue when a newer release exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          embedded="$(jq -r .version src/UblValidator/RuleSets/En16931/manifest.json)"
+          latest="$(gh release view --repo ConnectingEurope/eInvoicing-EN16931 --json tagName --jq .tagName)"
+          latest="${latest#validation-}"
+          echo "Embedded $embedded, latest $latest"
+          if [ "$latest" != "$embedded" ]; then
+            title="EN 16931 rules $latest released"
+            if [ -z "$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[].number')" ]; then
+              gh label create rules --description "Official rule files" --force
+              gh issue create --title "$title" --label rules --body "CEN/TC 434 published validation-$latest; the library embeds $embedded. To update, follow \"Updating the EN 16931 rules\" in CONTRIBUTING.md and write \"Closes #<this issue>\" in the pull request. Release: https://github.com/ConnectingEurope/eInvoicing-EN16931/releases/tag/validation-$latest"
+            fi
+          fi

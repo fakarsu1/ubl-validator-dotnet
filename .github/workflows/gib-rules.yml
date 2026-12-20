@@ -23,7 +23,7 @@ jobs:
         with:
           global-json-file: global.json
       - id: verify
-        run: dotnet run scripts/verify-gib-rules.cs | tee "$RUNNER_TEMP/verify.txt"
+        run: dotnet run scripts/verify-rules.cs Gib | tee "$RUNNER_TEMP/verify.txt"
       - name: Open an issue when GİB's files changed
         if: failure() && github.event_name == 'schedule'
         env:
