@@ -10,19 +10,27 @@ internal sealed class CodeMap
 {
     public static readonly CodeMap Empty = new([]);
 
+    /// <summary>
+    /// For rule sets whose publisher gives each rule an id (EN 16931: <c>BR-01</c>): the code is that id.
+    /// </summary>
+    public static readonly CodeMap SourceRuleIds = new([], useSourceRuleIds: true);
+
     private static readonly JsonSerializerOptions Options = new() { PropertyNameCaseInsensitive = true };
 
     private readonly Dictionary<string, string> _codes;
+    private readonly bool _useSourceRuleIds;
 
-    public CodeMap(IReadOnlyList<CodeEntry> entries)
+    public CodeMap(IReadOnlyList<CodeEntry> entries, bool useSourceRuleIds = false)
     {
         Entries = entries;
         _codes = entries.ToDictionary(e => e.Fingerprint, e => e.Code, StringComparer.Ordinal);
+        _useSourceRuleIds = useSourceRuleIds;
     }
 
     public IReadOnlyList<CodeEntry> Entries { get; }
 
-    public string? Find(string fingerprint) => _codes.GetValueOrDefault(fingerprint);
+    public string? Find(string fingerprint, string? sourceRuleId = null) =>
+        _useSourceRuleIds ? sourceRuleId : _codes.GetValueOrDefault(fingerprint);
 
     public static CodeMap LoadEmbedded(string path)
     {

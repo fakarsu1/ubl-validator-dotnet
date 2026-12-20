@@ -142,7 +142,7 @@ public sealed partial class UblDocumentValidator
                 "INFO" or "INFORMATION" => IssueSeverity.Info,
                 _ => IssueSeverity.Error,
             },
-            Code = codes.Find(fingerprint),
+            Code = codes.Find(fingerprint, failure.Id),
             Fingerprint = fingerprint,
             Message = failure.Message,
             Location = failure.Location,

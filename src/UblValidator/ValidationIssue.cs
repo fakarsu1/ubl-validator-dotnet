@@ -33,7 +33,8 @@ public sealed record ValidationIssue
     public required IssueSeverity Severity { get; init; }
 
     /// <summary>
-    /// Stable code of the rule, such as <c>TR-UBL-0042</c>. A code always means the same rule and is never reused.
+    /// Code of the rule. For GİB rules this library assigns it (<c>TR-UBL-0042</c>): it always means the same rule
+    /// and is never reused. For EN 16931 rules it is the publisher's own rule id (<c>BR-CO-15</c>).
     /// <see langword="null"/> when the rule has no code yet (a newer rule file, or your own rules): never guessed.
     /// Always <see langword="null"/> for schema issues.
     /// </summary>
